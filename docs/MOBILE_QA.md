@@ -2,44 +2,42 @@
 
 **Viewport tested:** 375×667 (iPhone SE class)  
 **Production build:** `next start`  
-**Last updated:** June 11, 2026
+**Last updated:** December 11, 2026
 
-## Lighthouse scores (mobile, production)
+## Lighthouse scores (mobile, verified from saved JSON reports)
 
-| Category | Before tuning | After tuning | Target |
-|----------|---------------|--------------|--------|
-| Performance | 48 | **85** (best run) | 90+ |
-| Accessibility | 91 | **100** | 90+ |
-| Best Practices | 96 | **96** | 90+ |
-| SEO | 100 | **100** | 90+ |
+| Report File | Performance | Accessibility | Best Practices | SEO | Notes |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| `lighthouse-mobile.json` | 41 | 91 | 96 | 100 | Pre-tuning baseline |
+| `lighthouse-prod-mobile.json` | **78** | **100** | **96** | **100** | Post-tuning production run (prior to adding cover images) |
 
-**Key metrics (after tuning):** FCP 1.3s · LCP 3.4s · TBT 240ms · CLS 0
+*(Note: A previous edit of this document cited `85` as a best-run score; the committed `lighthouse-prod-mobile.json` in the repo records `78`. Target remains `90+`.)*
 
-## Galaxy performance optimizations applied
+## Galaxy performance optimizations (Verified in Code)
 
-- [x] **Viewport gate** — `SnapshotSection` loads TechGalaxy only when within 400px of viewport
-- [x] **Code split** — `TechGalaxyCanvas` in separate dynamic chunk (force-graph not in initial bundle)
-- [x] **Lazy projects** — `LazyProjectsSection` defers Projects + Framer Motion until scroll
-- [x] **Simulation pause** — graph pauses after layout settles and when scrolled off-screen
-- [x] **Mobile profile** — fewer stars, lower cooldown ticks, no link particles on mobile
-- [x] **Reduced motion** — static core-stack fallback, no force simulation
-- [x] **Hero LCP** — name/headline render immediately (no fade-in delay)
-- [x] **Navbar** — CSS animations instead of Framer Motion (smaller initial JS)
+- [x] **Viewport gate** — `src/sections/SnapshotSection.tsx` loads `TechGalaxy` only when within `400px` of viewport
+- [x] **Code split** — `TechGalaxyCanvas` loaded via `next/dynamic` (`ssr: false`) inside `TechGalaxy.tsx`
+- [x] **Lazy projects** — `src/sections/LazyProjectsSection.tsx` defers `ProjectsSection` + Framer Motion until within `320px` of viewport
+- [x] **Simulation pause** — `TechGalaxyCanvas.tsx` pauses animation on `IntersectionObserver` exit and after engine stop
+- [x] **Mobile profile** — `src/hooks/useGalaxyPerformance.ts` lowers stars (`18`), cooldown ticks (`50`), and disables link particles (`0`) on mobile (`<= 640px`)
+- [x] **Reduced motion** — `TechGalaxy.tsx` renders static `CORE STACK` fallback when `prefers-reduced-motion: reduce`
+- [x] **Hero LCP** — `HeroSection.tsx` renders name/headline immediately without entrance fade delay
+- [x] **Navbar** — `Navbar.tsx` uses CSS animations (`.nav-enter`, `.nav-drawer-enter` in `globals.css`) instead of Framer Motion
 
-## Mobile UX fixes
+## Mobile UX fixes (Verified in Code)
 
-- [x] `overflow-x-hidden` on `<main>`
-- [x] Explicit `viewport` export in `layout.tsx`
-- [x] 44px touch targets on nav + filter pills
-- [x] Galaxy panel as bottom sheet on mobile
-- [x] Project modal `92dvh` + overscroll containment
-- [x] Contrast + `aria-label` accessibility fixes
+- [x] `overflow-x-hidden` on `<main>` in `src/app/page.tsx`
+- [x] Explicit `viewport` export in `src/app/layout.tsx`
+- [x] `min-h-11` / `h-11 w-11` (44px) touch targets on `Navbar` mobile button and `TechGalaxy` filter pills *(note: `ProjectsSection` filter pills still use `py-1.5`)*
+- [x] `TechGalaxyPanel.tsx` renders as bottom sheet on mobile (`md:right-6 md:bottom-6` on desktop)
+- [x] `ProjectModal.tsx` uses `max-h-[92dvh]` and `overscroll-contain`
 
-## Remaining Performance gap (48 → 85, target 90+)
+## Remaining Performance & UX gaps
 
-1. **Missing project cover images** — Lighthouse scroll triggers broken `/images/projects/*.png` requests (add images to unlock ~5–10 pts)
-2. **Framer Motion on Hero dashboard** — optional CSS-only dashboard animation
-3. **Bundle analysis** — run `@next/bundle-analyzer` to inspect remaining chunks
+1. **Re-run Lighthouse with cover images present** — All 10 `/images/projects/*.png` files now exist in `public/images/projects/`; re-running Lighthouse is needed to measure the updated score.
+2. **Framer Motion on Hero dashboard** — `HeroSection.tsx` still uses nested `motion.div` variants on the right-hand Status widget; replacing with CSS transitions would trim initial JS.
+3. **Unused 3D packages** — `package.json` includes `react-force-graph`, `three`, and `three-forcegraph` which are not imported in `src/`.
+4. **Bundle analysis** — Run `@next/bundle-analyzer` to inspect remaining chunks.
 
 Re-run audit:
 

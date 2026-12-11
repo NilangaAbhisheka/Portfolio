@@ -1,0 +1,154 @@
+# Comprehensive Project Report — Mission Control Portfolio
+
+**Repository:** `https://github.com/NilangaAbhisheka/Portfolio` (`origin/main`)  
+**Application Root:** Workspace root (`/`)  
+**Owner:** Nilanga Abhisheka Muthukumarana  
+**Last Verified Against Source:** December 11, 2026
+
+> **Scope Note:** This report documents the **active portfolio** at the repository root (`src/`, `public/`, `docs/`). An earlier, untracked prototype (`portfolio - ref/portfolio-websitea/`) also exists locally and is documented separately as historical reference in `portfolio - ref/comprehensive_project_report.md`.
+
+---
+
+## 1. Project Overview
+
+A single-page developer portfolio styled as a **Mission Control Dashboard** (`#0a0a0a` dark theme, `#3b82f6` blue and `#06b6d4` cyan accents). Rather than a traditional résumé page or static template, it presents projects, system architectures, and technology relationships through interactive views and concise engineering rationale.
+
+## 2. Project Objectives
+
+- Communicate software engineering, backend, full-stack, and AI/ML capability within seconds of landing.
+- Highlight system architecture thinking (diagrams + rationale + challenges + lessons learned) alongside project outcomes.
+- Keep content maintainable via typed JSON data (`public/data/projects.json`, `public/data/personal.json`).
+- Maintain strong mobile usability, SEO metadata, and fast initial load by viewport-gating heavy client visualizations.
+
+## 3. Intended Audience
+
+- Internship and graduate software engineering recruiters
+- Engineering hiring managers evaluating full-stack, backend, and AI/ML project depth
+- Freelance/collaboration contacts
+
+## 4. Technology Stack
+
+Verified from `package.json` and `package-lock.json`:
+
+| Category | Package / Version | Usage in `src/` |
+| :--- | :--- | :--- |
+| **Framework** | `next` `16.2.9`, `react` `19.2.4`, `react-dom` `19.2.4` | App Router, static/client rendering, `next/image`, `next/font/google`, `next/dynamic` |
+| **Language** | `typescript` `^5` | Strict mode (`tsconfig.json`), `@/*` path alias to `./src/*` |
+| **Styling** | `tailwindcss` `^4`, `@tailwindcss/postcss` `^4`, `tw-animate-css` `^1.4.0` | CSS-first Tailwind v4 (`src/app/globals.css`) with `@theme inline` tokens |
+| **UI Primitives** | `shadcn` `^4.11.0`, `@base-ui/react` `^1.5.0`, `class-variance-authority` `^0.7.1`, `clsx` `^2.1.1`, `tailwind-merge` `^3.6.0` | `src/components/ui/button.tsx`, `shadcn/tailwind.css` import |
+| **Animation** | `framer-motion` `^12.40.0` | Section reveals, modal transitions, project filter `AnimatePresence`, Hero dashboard |
+| **Visualization** | `react-force-graph-2d` `^1.29.1` | Interactive 2D force-directed Skills Galaxy (`TechGalaxyCanvas.tsx`) |
+| **Icons** | `lucide-react` `^1.17.0`, `react-icons` `^5.6.0` | UI icons (`lucide-react`) and brand icons (`FaGithub`, `FaLinkedin`) |
+| **Linting** | `eslint` `^9`, `eslint-config-next` `16.2.9` | Core Web Vitals + TypeScript ESLint rules |
+| **Unused Deps** | `react-force-graph` `^1.48.2`, `three` `^0.184.0`, `three-forcegraph` `^1.43.4` | Listed in `package.json` `dependencies` but **not imported** in `src/` |
+
+## 5. Architecture
+
+- **Entry & Layout:** `src/app/layout.tsx` configures `Inter` (`--font-sans`), `Geist_Mono` (`--font-geist-mono`), dark mode class, `Viewport`, and full SEO/OpenGraph/Twitter metadata (`metadataBase: https://nilanga.dev`).
+- **Page Composition (`src/app/page.tsx`):** Server component composing `<Navbar />`, `<HeroSection />`, and a `.mc-grid-bg-soft` wrapper containing `<SnapshotSection />`, `<LazyProjectsSection />`, `<ArchitectureSection />`, and `<ContactSection />`.
+- **Lazy Loading Strategy:** Both `SnapshotSection` (400px `rootMargin`) and `LazyProjectsSection` (320px `rootMargin`) use `IntersectionObserver` + `next/dynamic` so `react-force-graph-2d` and `ProjectsSection` are deferred until the user approaches them.
+- **Data Flow:** JSON files in `public/data/` are imported via TypeScript modules (`src/data/projects.ts`, `src/data/personal.ts`) and merged with `src/data/skills.ts` and `src/data/techGraph.ts` inside `src/lib/galaxyUtils.ts` (`enrichNode`, `buildGalaxyGraph`).
+
+## 6. Folder Structure
+
+- `src/app/` — `layout.tsx`, `page.tsx`, `globals.css`, `robots.ts`, `sitemap.ts`, `favicon.ico`
+- `src/sections/` — `HeroSection.tsx`, `SnapshotSection.tsx`, `LazyProjectsSection.tsx`, `ProjectsSection.tsx`, `ArchitectureSection.tsx`, `TimelineSection.tsx` *(orphaned)*, `ContactSection.tsx`
+- `src/components/shared/` — `Navbar.tsx`, `ProjectCard.tsx`, `ProjectModal.tsx`, `SkillCard.tsx`, `SkillCardGrid.tsx`
+- `src/components/tech/` — `TechGalaxy.tsx`, `TechGalaxyCanvas.tsx`, `TechGalaxyPanel.tsx`
+- `src/components/ui/` — `button.tsx` *(unused)*
+- `src/data/` — `personal.ts`, `projects.ts`, `skills.ts`, `techGraph.ts`
+- `src/hooks/` — `useGalaxyPerformance.ts`
+- `src/lib/` — `galaxyUtils.ts`, `skillCategoryMap.ts`, `utils.ts`
+- `src/types/` — `index.ts`
+- `public/` — `data/{personal,projects}.json`, `images/projects/*.png` (10 files), `og-image.png`, `resume.pdf`
+- `docs/` — `PROJECT_REPORT.md`, `INFORMATION.md`, `UI_UX_RECOMMENDATIONS.md`, `ADMIN_VERCEL.md`, `MOBILE_QA.md`
+
+## 7. Component Responsibilities
+
+- **`Navbar.tsx`**: Fixed top navigation with scroll-blur, smooth-scroll anchor links (`Projects`, `Architecture`, `Tech Stack`, `Contact`), resume link, and CSS-animated mobile drawer.
+- **`HeroSection.tsx`**: Left column displays headline, role badge, tagline, and CTAs; right column renders the animated "System Status" dashboard (`CountUp`, `currentFocus`, availability, live local time).
+- **`SnapshotSection.tsx` → `TechGalaxy.tsx` → `TechGalaxyCanvas.tsx` / `TechGalaxyPanel.tsx`**: Renders the force-directed tech stack graph with search, category pills, hover tooltip, click-to-open detail drawer/sheet, and `SkillCardGrid.tsx` quick-reference cards below.
+- **`LazyProjectsSection.tsx` → `ProjectsSection.tsx` → `ProjectCard.tsx` / `ProjectModal.tsx`**: Searchable, filterable 3-column grid (9 initial visible, paginated in rows of 3) with a modal displaying full descriptions, ASCII architecture, highlights, challenges, lessons learned, and links.
+- **`ArchitectureSection.tsx`**: Displays 2 initial expandable cards (paginated by 2) pairing `<pre>` ASCII diagrams with project descriptions, top 3 highlights, and technology tags.
+- **`ContactSection.tsx`**: 4-card link grid (GitHub, LinkedIn, Email, Resume) and inline footer.
+- **`TimelineSection.tsx`**: Vertical 2022–2026 career timeline (`05 / Career Timeline`) — currently **not imported** in `src/app/page.tsx`.
+
+## 8. Feature Inventory
+
+| Feature | Status | Evidence |
+| :--- | :--- | :--- |
+| Hero & System Status Widget | **Implemented & verified** | `src/sections/HeroSection.tsx` |
+| Sticky Navbar + Mobile Drawer | **Implemented & verified** | `src/components/shared/Navbar.tsx` |
+| Skills Galaxy + Detail Panel + Skill Cards | **Implemented & verified** | `src/sections/SnapshotSection.tsx`, `src/components/tech/*`, `src/components/shared/SkillCardGrid.tsx` |
+| Project Grid, Search, Category Filter & Pagination | **Implemented & verified** | `src/sections/ProjectsSection.tsx`, `src/components/shared/ProjectCard.tsx` |
+| Project Detail Modal | **Implemented & verified** | `src/components/shared/ProjectModal.tsx` |
+| Architecture Showcase | **Implemented & verified** | `src/sections/ArchitectureSection.tsx` |
+| Contact Links & Resume Download | **Implemented & verified** | `src/sections/ContactSection.tsx`, `public/resume.pdf` |
+| SEO Metadata, `robots.txt`, `sitemap.xml`, OG Image | **Implemented & verified** | `src/app/layout.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts`, `public/og-image.png` |
+| Career Timeline (`05 / Career Timeline`) | **Present in source, not connected** | `src/sections/TimelineSection.tsx` (omitted from `src/app/page.tsx` & `Navbar.tsx`) |
+| Hidden `/admin` Panel | **Planned, not implemented** | `docs/ADMIN_VERCEL.md`, `TASKS.md` |
+| Command Palette (`cmdk`), GitHub Widget, Light/Dark Toggle, Blog | **Planned, not implemented** | `TASKS.md` Phase 4 |
+
+## 9. Data Architecture
+
+- **`public/data/projects.json`**: Array of 10 `Project` objects (`cravesdt`, `spendwise`, `traceiq`, `warehouse-management`, `edumanager`, `storymancer`, `villageconnect`, `moviemind`, `motormart`, `eventgo`). 6 are marked `featured: true`. All 10 `coverImage` paths resolve to existing PNGs in `public/images/projects/`.
+- **`public/data/personal.json`**: `PersonalDetails` object (`name`, `title`, `tagline`, `availability`, `currentFocus`, `stats`, `links`, `bio`).
+- **`src/data/skills.ts` & `src/data/techGraph.ts`**: Define `skillCategories` (6 domains) and `techGraph` nodes/links. `galaxyUtils.ts` enriches graph nodes dynamically by matching technology names against `projects.json` and `skills.ts`.
+- **Duplication Note:** `HeroSection.tsx` and `Navbar.tsx` hardcode name, title, tagline, and `/resume.pdf` instead of reading exclusively from `personal.json`. `TimelineSection.tsx` hardcodes its entries inline.
+
+## 10. UI/UX Design System
+
+Defined in `src/app/globals.css`:
+- Background `#0a0a0a` (`--color-mc-bg`), surface `#111111` (`--color-mc-surface`), border `#262626` (`--color-mc-border`), primary text `#ffffff`, muted text `#a1a1aa`, primary accent `#3b82f6`, secondary accent `#06b6d4`.
+- Typography: `Inter` for UI/body (`--font-sans`) and `Geist_Mono` (`--font-geist-mono`) for labels, badges, stats, and ASCII diagrams.
+- Subtle 60px grid backgrounds (`.mc-grid-bg` on Hero, `.mc-grid-bg-soft` below).
+
+## 11. Responsive Behavior
+
+- `overflow-x-hidden` on `<main>`, explicit `Viewport` export, responsive grids (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-3` for projects; `lg:grid-cols-2` for hero and architecture).
+- `TechGalaxy` scales height (`420px` → `560px` → `680px`), uses a bottom-sheet modal on mobile (`TechGalaxyPanel.tsx`), and lowers particle/star counts on `<= 640px` (`useGalaxyPerformance.ts`).
+
+## 12. SEO Implementation
+
+- `src/app/layout.tsx`: `metadataBase: new URL('https://nilanga.dev')`, canonical URL, 10 keywords, OpenGraph (`1200x630` `/og-image.png`), Twitter `summary_large_image`, and `robots: { index: true, follow: true }`.
+- `src/app/robots.ts`: Allows `/`, disallows `/admin/`, points to `https://nilanga.dev/sitemap.xml`.
+- `src/app/sitemap.ts`: Single root URL entry (`priority: 1`).
+
+## 13. Accessibility Considerations
+
+- `lighthouse-prod-mobile.json` records **100** Accessibility.
+- `prefers-reduced-motion` is respected in `TechGalaxy` (`useGalaxyPerformance.ts`).
+- `ProjectModal` supports `Escape` key and backdrop click, and locks body scroll.
+- **Gaps observed in code:** `ProjectModal.tsx` lacks `role="dialog"`, `aria-modal="true"`, and focus trapping; `ProjectCard.tsx` uses `<article onClick>` without keyboard semantics; search inputs in `ProjectsSection.tsx` and `TechGalaxy.tsx` lack `aria-label` attributes.
+
+## 14. Performance Considerations
+
+- Viewport-gating `TechGalaxy` and `ProjectsSection` keeps initial JS smaller.
+- `lighthouse-prod-mobile.json` records **78 Performance** (prior to adding cover images).
+- **Remaining opportunities:** Re-audit Lighthouse with cover images present, replace Framer Motion on Hero dashboard with CSS animations, and remove unused 3D dependencies (`react-force-graph`, `three`, `three-forcegraph`) from `package.json`.
+
+## 15. Deployment Architecture
+
+- Configured for **Vercel** static/SSR Next.js deployment with `images.formats: ['image/avif', 'image/webp']` in `next.config.ts`.
+- No database or external API is required at runtime; all data is bundled from `public/data/*.json`.
+
+## 16. Current Limitations
+
+- No `/admin` UI or persistence backend (content edits require Git commits to `public/data/*.json`).
+- No automated unit, integration, or E2E test suite.
+- `README.md`, `TASKS.md`, and `docs/MOBILE_QA.md` had drifted behind the codebase (addressed in this documentation refresh).
+
+## 17. Known Bugs and Technical Debt
+
+1. **ESLint errors in `src/` (`npx eslint src` fails with 4 errors, 1 warning):**
+   - `src/components/tech/TechGalaxyCanvas.tsx:116,165` (`react-hooks/immutability`)
+   - `src/sections/HeroSection.tsx:26` (`react-hooks/set-state-in-effect`)
+   - `src/sections/ProjectsSection.tsx:49` (`react-hooks/set-state-in-effect`)
+   - `src/components/shared/ProjectCard.tsx:7` (`GithubIcon` unused warning)
+2. **Root tooling scans `portfolio - ref/`:** `tsconfig.json` and `eslint.config.mjs` do not exclude `portfolio - ref/`, causing `tsc --noEmit` and `npm run lint` to fail on the untracked reference prototype.
+3. **Orphaned code:** `src/sections/TimelineSection.tsx` and `src/components/ui/button.tsx` are not imported anywhere.
+4. **Duplicated constants:** `categoryColors` is duplicated in `ProjectCard.tsx` and `ProjectModal.tsx`.
+
+## 18. Future Improvement Opportunities
+
+See [TASKS.md](../TASKS.md) and [docs/UI_UX_RECOMMENDATIONS.md](UI_UX_RECOMMENDATIONS.md) for the prioritized backlog (lint fixes, Timeline reconciliation, accessibility polish, Lighthouse 90+ push, and optional post-launch features).
