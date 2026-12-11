@@ -72,16 +72,20 @@ export default function ProjectsSection() {
         {/* Search + Filter */}
         <div className="flex flex-col sm:flex-row gap-3 mb-8">
           <div className="relative flex-1 max-w-xs">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#a1a1aa]" />
+            <Search
+              aria-hidden="true"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#a1a1aa]"
+            />
             <input
               type="text"
+              aria-label="Search projects"
               placeholder="Search projects..."
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value);
                 setVisibleCount(INITIAL_VISIBLE);
               }}
-              className="w-full bg-[#111111] border border-[#262626] focus:border-[#3b82f6]/50 rounded-lg pl-9 pr-3 py-2 text-sm text-white placeholder-[#a1a1aa] outline-none transition-colors font-sans"
+              className="w-full min-h-11 md:min-h-0 bg-[#111111] border border-[#262626] focus:border-[#3b82f6]/50 rounded-lg pl-9 pr-3 py-2.5 md:py-2 text-sm text-white placeholder-[#a1a1aa] outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] transition-colors font-sans"
             />
           </div>
 
@@ -89,11 +93,13 @@ export default function ProjectsSection() {
             {categories.map((cat) => (
               <button
                 key={cat}
+                type="button"
+                aria-pressed={activeFilter === cat}
                 onClick={() => {
                   setActiveFilter(cat);
                   setVisibleCount(INITIAL_VISIBLE);
                 }}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 ${
+                className={`min-h-11 min-w-11 md:min-h-0 md:min-w-0 px-3.5 py-2.5 md:px-3 md:py-1.5 rounded-lg text-xs font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] ${
                   activeFilter === cat
                     ? 'bg-[#2563eb] text-white'
                     : 'bg-[#111111] text-[#a1a1aa] border border-[#262626] hover:border-[#3b82f6]/40 hover:text-white'

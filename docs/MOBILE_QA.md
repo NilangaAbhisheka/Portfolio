@@ -1,47 +1,48 @@
 # Mobile QA & Lighthouse Report
 
-**Viewport tested:** 375×667 (iPhone SE class)  
-**Production build:** `next start`  
+**Production build:** `npm run build` + `npx next start -p 3000` (`154976d` + `P1-02`)
+**Audit configuration:** Lighthouse `12.8.2`, Chrome `136.0.0.0`, default mobile (`412×823`, `4x` CPU slowdown, `150 ms` RTT, `1,638.4 kbps`)
 **Last updated:** December 11, 2026
 
-## Lighthouse scores (mobile, verified from saved JSON reports)
+> Full metrics, desktop runs, image analysis, and diagnostics are in [PERFORMANCE_AUDIT.md](PERFORMANCE_AUDIT.md).
 
-| Report File | Performance | Accessibility | Best Practices | SEO | Notes |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| `lighthouse-mobile.json` | 41 | 91 | 96 | 100 | Pre-tuning baseline |
-| `lighthouse-prod-mobile.json` | **78** | **100** | **96** | **100** | Post-tuning production run (prior to adding cover images) |
+## Mobile Lighthouse scores (5 independent runs)
 
-*(Note: A previous edit of this document cited `85` as a best-run score; the committed `lighthouse-prod-mobile.json` in the repo records `78`. Target remains `90+`.)*
+| Run | Performance | Accessibility | Best Practices | SEO |
+| :--- | :---: | :---: | :---: | :---: |
+| Run 1 | 44 | 95 | 100 | 92 |
+| Run 2 | 61 | 95 | 100 | 100 |
+| Run 3 | 61 | 95 | 100 | 92 |
+| Run 4 | 65 | 95 | 100 | 100 |
+| Run 5 | 69 | 95 | 100 | 100 |
+| **Median** | **61** | **95** | **100** | **100** |
 
-## Galaxy performance optimizations (Verified in Code)
+**Median metrics:** FCP `1.2 s` · LCP `3.4 s` (Hero `<p>`) · TBT `2,740 ms` · CLS `0` · Speed Index `3.0 s` · TTFB `20 ms` · INP `N/A (lab)`.
 
-- [x] **Viewport gate** — `src/sections/SnapshotSection.tsx` loads `TechGalaxy` only when within `400px` of viewport
-- [x] **Code split** — `TechGalaxyCanvas` loaded via `next/dynamic` (`ssr: false`) inside `TechGalaxy.tsx`
-- [x] **Lazy projects** — `src/sections/LazyProjectsSection.tsx` defers `ProjectsSection` + Framer Motion until within `320px` of viewport
-- [x] **Simulation pause** — `TechGalaxyCanvas.tsx` pauses animation on `IntersectionObserver` exit and after engine stop
-- [x] **Mobile profile** — `src/hooks/useGalaxyPerformance.ts` lowers stars (`18`), cooldown ticks (`50`), and disables link particles (`0`) on mobile (`<= 640px`)
-- [x] **Reduced motion** — `TechGalaxy.tsx` renders static `CORE STACK` fallback when `prefers-reduced-motion: reduce`
-- [x] **Hero LCP** — `HeroSection.tsx` renders name/headline immediately without entrance fade delay
-- [x] **Navbar** — `Navbar.tsx` uses CSS animations (`.nav-enter`, `.nav-drawer-enter` in `globals.css`) instead of Framer Motion
+*(Historical baselines: `lighthouse-mobile.json` `41/91/96/100`; `lighthouse-prod-mobile.json` `78/100/96/100` at `375px` prior to Timeline/Navbar/Modal updates.)*
 
-## Mobile UX fixes (Verified in Code)
+## Key Mobile Findings
+
+1. **Images are well-optimized:** All 10 cover PNGs exist in `public/images/projects/`, are deferred by `LazyProjectsSection` (`0` initial image requests), and serve as `23.2–37.0 KB` `image/avif` via `/_next/image`.
+2. **Main-thread JS (`TBT 2,740 ms`):** `HeroSection.tsx` loads `framer-motion` in the initial bundle; converting Hero animations to CSS (`TASKS.md` `P2-03`) is the top performance opportunity.
+3. **Accessibility (`95` -> `100` in `P1-06`):** `View Projects` CTA in `HeroSection.tsx` was updated from `bg-[#3b82f6]` (`3.68:1`) to `bg-[#2563eb]` (`5.17:1`) / `hover:bg-[#1d4ed8]` (`6.70:1`). Re-running 3 mobile + 3 desktop Lighthouse Accessibility audits confirmed **100** across all 6 runs (`color-contrast: 1`).
+
+## Mobile UX & Accessibility Fixes (Verified in Code)
 
 - [x] `overflow-x-hidden` on `<main>` in `src/app/page.tsx`
 - [x] Explicit `viewport` export in `src/app/layout.tsx`
-- [x] `min-h-11` / `h-11 w-11` (44px) touch targets on `Navbar` mobile button and `TechGalaxy` filter pills *(note: `ProjectsSection` filter pills still use `py-1.5`)*
+- [x] `min-h-11` / `44×44` touch targets on `Navbar` mobile button, `TechGalaxy` filter pills, `ProjectsSection` filter buttons (`min-h-11 min-w-11` on `<768px`), and `ProjectCard` actions (`P2-02`)
+- [x] Accessible search input labels (`aria-label`) in `ProjectsSection.tsx` and `TechGalaxy.tsx` (`P2-01`) and semantic stretched-button `ProjectCard` keyboard access (`P2-02`)
 - [x] `TechGalaxyPanel.tsx` renders as bottom sheet on mobile (`md:right-6 md:bottom-6` on desktop)
-- [x] `ProjectModal.tsx` uses `max-h-[92dvh]` and `overscroll-contain`
+- [x] `ProjectModal.tsx` uses `max-h-[92dvh]`, `overscroll-contain`, `role="dialog"`, `aria-modal="true"`, focus trap, and focus restoration
 
-## Remaining Performance & UX gaps
+## Responsive Viewports Verified (Prior, P1-06 & P2-01/P2-02 Browser QA Runs)
 
-1. **Re-run Lighthouse with cover images present** — All 10 `/images/projects/*.png` files now exist in `public/images/projects/`; re-running Lighthouse is needed to measure the updated score.
-2. **Framer Motion on Hero dashboard** — `HeroSection.tsx` still uses nested `motion.div` variants on the right-hand Status widget; replacing with CSS transitions would trim initial JS.
-3. **Unused 3D packages** — `package.json` includes `react-force-graph`, `three`, and `three-forcegraph` which are not imported in `src/`.
-4. **Bundle analysis** — Run `@next/bundle-analyzer` to inspect remaining chunks.
+- Verified `320×568`, `375×812`, `430×932`, `768×1024`, and `1440×900` with `0` horizontal overflow and `0` console/hydration errors (including `P1-06` `View Projects` CTA single-line rendering, `>= 40px` tap height, and click-to-scroll; `P2-01` keyboard search/clear; `P2-02` `44×44` mobile filter buttons wrapping cleanly across 3 rows at `320px`, `Enter`/`Space` modal activation, and `Escape` focus restoration).
 
 Re-run audit:
 
 ```bash
 npm run build && npx next start -p 3000
-npx lighthouse http://localhost:3000 --form-factor=mobile --screenEmulation.width=375
+npx lighthouse http://localhost:3000 --output=json --output-path=./lh-mobile.json
 ```

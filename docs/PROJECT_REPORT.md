@@ -35,12 +35,11 @@ Verified from `package.json` and `package-lock.json`:
 | **Framework** | `next` `16.2.9`, `react` `19.2.4`, `react-dom` `19.2.4` | App Router, static/client rendering, `next/image`, `next/font/google`, `next/dynamic` |
 | **Language** | `typescript` `^5` | Strict mode (`tsconfig.json`), `@/*` path alias to `./src/*` |
 | **Styling** | `tailwindcss` `^4`, `@tailwindcss/postcss` `^4`, `tw-animate-css` `^1.4.0` | CSS-first Tailwind v4 (`src/app/globals.css`) with `@theme inline` tokens |
-| **UI Primitives** | `shadcn` `^4.11.0`, `@base-ui/react` `^1.5.0`, `class-variance-authority` `^0.7.1`, `clsx` `^2.1.1`, `tailwind-merge` `^3.6.0` | `src/components/ui/button.tsx`, `shadcn/tailwind.css` import |
+| **UI Primitives** | `@base-ui/react` `^1.5.0`, `class-variance-authority` `^0.7.1`, `clsx` `^2.1.1`, `tailwind-merge` `^3.6.0` (plus `shadcn` `^4.11.0` in `devDependencies` for CLI + `@import "shadcn/tailwind.css"`) | `src/components/ui/button.tsx`, `src/app/globals.css` |
 | **Animation** | `framer-motion` `^12.40.0` | Section reveals, modal transitions, project filter `AnimatePresence`, Hero dashboard |
 | **Visualization** | `react-force-graph-2d` `^1.29.1` | Interactive 2D force-directed Skills Galaxy (`TechGalaxyCanvas.tsx`) |
 | **Icons** | `lucide-react` `^1.17.0`, `react-icons` `^5.6.0` | UI icons (`lucide-react`) and brand icons (`FaGithub`, `FaLinkedin`) |
 | **Linting** | `eslint` `^9`, `eslint-config-next` `16.2.9` | Core Web Vitals + TypeScript ESLint rules |
-| **Unused Deps** | `react-force-graph` `^1.48.2`, `three` `^0.184.0`, `three-forcegraph` `^1.43.4` | Listed in `package.json` `dependencies` but **not imported** in `src/` |
 
 ## 5. Architecture
 
@@ -116,16 +115,16 @@ Defined in `src/app/globals.css`:
 
 ## 13. Accessibility Considerations
 
-- `lighthouse-prod-mobile.json` records **100** Accessibility.
+- Dec 11, 2026 Lighthouse audit (3 mobile + 3 desktop runs after `P1-06`) records **100** Accessibility (`color-contrast: 1`, `0` failing audits) after updating the `View Projects` CTA in `src/sections/HeroSection.tsx` from `bg-[#3b82f6]` (`3.68:1`) to `bg-[#2563eb]` (`5.17:1` resting) and `hover:bg-[#1d4ed8]` (`6.70:1` hover).
 - `prefers-reduced-motion` is respected in `TechGalaxy` (`useGalaxyPerformance.ts`) and `TimelineSection.tsx` (`useReducedMotion()`).
 - `ProjectModal.tsx` portals to `document.body`, provides `role="dialog"`, `aria-modal="true"`, `aria-labelledby`, `aria-describedby`, `Tab`/`Shift+Tab` focus trapping, `Escape`/button/backdrop close, focus restoration to the triggering control, scrollbar-width compensation, and `<main>` `inert` + `aria-hidden` restriction while open.
-- **Gaps observed in code:** `ProjectCard.tsx` uses `<article onClick>` without keyboard semantics (inner `View Details` `<button>` is keyboard-accessible); search inputs in `ProjectsSection.tsx` and `TechGalaxy.tsx` lack `aria-label` attributes.
+- **P2-01 & P2-02 accessibility improvements:** Search inputs in `ProjectsSection.tsx` (`"Search projects"`) and `TechGalaxy.tsx` (`"Search technologies"`) have explicit `aria-label` attributes; `ProjectCard.tsx` uses a semantic stretched `View details for <title>` `<button>` (`after:absolute after:inset-0`) with `relative z-10` sibling `GitHub`/`Live Demo` links (zero nested interactive elements, no `<article onClick>`, `focus-visible` ring); `ProjectsSection.tsx` category filter buttons use `type="button"`, `aria-pressed`, and `min-h-11 min-w-11` (`44×44` CSS px) on mobile (`md:min-h-0` on desktop). Validated via `npm ls`, `eslint`, `tsc --noEmit`, `npm run build`, and live Chromium QA across `320×568`–`1440×900`.
 
 ## 14. Performance Considerations
 
-- Viewport-gating `TechGalaxy` and `ProjectsSection` keeps initial JS smaller.
-- `lighthouse-prod-mobile.json` records **78 Performance** (prior to adding cover images).
-- **Remaining opportunities:** Re-audit Lighthouse with cover images present, replace Framer Motion on Hero dashboard with CSS animations, and remove unused 3D dependencies (`react-force-graph`, `three`, `three-forcegraph`) from `package.json`.
+- Viewport-gating `TechGalaxy` (`SnapshotSection.tsx`) and `ProjectsSection` (`LazyProjectsSection.tsx`) defers heavy JS and image requests (`0` project images downloaded on initial load; `/_next/image` serves `23.2–37.0 KB` `image/avif` when scrolled into view).
+- Dec 11, 2026 production Lighthouse medians (`12.8.2`, see [PERFORMANCE_AUDIT.md](PERFORMANCE_AUDIT.md)): **Mobile Perf `61`** (`LCP 3.4 s`, `TBT 2,740 ms`, `CLS 0`) and **Desktop Perf `88`** (`LCP 1.0 s`, `TBT 170 ms`, `CLS 0.005`).
+- **Remaining opportunities:** Replace `framer-motion` on `HeroSection.tsx` with CSS animations (`P2-03`), fix `View Projects` contrast (`P1-06`), and inspect remaining chunks with `@next/bundle-analyzer` (`P3-01`).
 
 ## 15. Deployment Architecture
 

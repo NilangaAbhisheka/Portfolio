@@ -149,7 +149,7 @@ export default function HeroSection() {
                   e.preventDefault();
                   document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#3b82f6] hover:bg-[#2563eb] text-white font-medium rounded-lg transition-colors duration-200 text-sm"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-medium rounded-lg transition-colors duration-200 text-sm"
               >
                 View Projects
                 <ArrowDown className="w-4 h-4" />

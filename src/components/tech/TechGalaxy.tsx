@@ -233,14 +233,16 @@ export default function TechGalaxy() {
         <div className="relative mb-4">
           <Search
             size={16}
+            aria-hidden="true"
             className="absolute left-3 top-1/2 -translate-y-1/2 text-[#a1a1aa]"
           />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
+            aria-label="Search technologies"
             placeholder="Search technologies… e.g. React, FastAPI"
-            className="w-full rounded-lg border border-[#262626] bg-[#111111] py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-[#a1a1aa]/60 focus:border-[#3b82f6]/50 focus:outline-none"
+            className="w-full min-h-11 rounded-lg border border-[#262626] bg-[#111111] py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-[#a1a1aa]/60 focus:border-[#3b82f6]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]"
           />
         </div>
 

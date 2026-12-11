@@ -24,8 +24,7 @@ interface ProjectCardProps {
 export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
   return (
     <article
-      onClick={onSelect}
-      className="group bg-[#111111] border border-[#262626] hover:border-[#3b82f6]/40 rounded-xl overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.08)] flex flex-col"
+      className="group relative bg-[#111111] border border-[#262626] hover:border-[#3b82f6]/40 focus-within:border-[#3b82f6]/50 rounded-xl overflow-hidden transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.08)] flex flex-col"
     >
       {/* Cover image */}
       <div className="relative aspect-video overflow-hidden bg-[#0d0d0d]">
@@ -79,10 +78,12 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
         </p>
 
         {/* Actions */}
-        <div className="flex items-center gap-2 pt-1" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center gap-2 pt-1">
           <button
+            type="button"
             onClick={onSelect}
-            className="flex-1 text-xs font-medium text-[#3b82f6] bg-[#3b82f6]/10 hover:bg-[#3b82f6]/20 border border-[#3b82f6]/20 hover:border-[#3b82f6]/50 py-2 rounded-lg transition-all duration-200"
+            aria-label={`View details for ${project.title}`}
+            className="flex-1 min-h-11 md:min-h-0 text-xs font-medium text-[#3b82f6] bg-[#3b82f6]/10 hover:bg-[#3b82f6]/20 border border-[#3b82f6]/20 hover:border-[#3b82f6]/50 py-2 rounded-lg transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] after:content-[''] after:absolute after:inset-0 after:z-0"
           >
             View Details
           </button>
@@ -91,7 +92,7 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 text-[#a1a1aa] hover:text-white border border-[#262626] hover:border-[#a1a1aa]/50 rounded-lg transition-all duration-200"
+              className="relative z-10 min-h-11 min-w-11 md:min-h-0 md:min-w-0 flex items-center justify-center p-2 text-[#a1a1aa] hover:text-white border border-[#262626] hover:border-[#a1a1aa]/50 rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]"
               aria-label={`GitHub — ${project.title}`}
             >
               <FaGithub className="w-4 h-4" />
@@ -102,7 +103,7 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 text-[#a1a1aa] hover:text-white border border-[#262626] hover:border-[#a1a1aa]/50 rounded-lg transition-all duration-200"
+              className="relative z-10 min-h-11 min-w-11 md:min-h-0 md:min-w-0 flex items-center justify-center p-2 text-[#a1a1aa] hover:text-white border border-[#262626] hover:border-[#a1a1aa]/50 rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]"
               aria-label={`Live demo — ${project.title}`}
             >
               <ExternalLink className="w-4 h-4" />
