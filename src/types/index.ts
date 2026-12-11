@@ -50,6 +50,7 @@ export interface SocialLinks {
 export interface PersonalDetails {
   name: string;
   title: string;
+  badge: string;
   tagline: string;
   availability: string;
   availabilityStatus: 'open' | 'passive' | 'closed';

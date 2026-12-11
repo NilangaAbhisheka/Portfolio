@@ -42,7 +42,26 @@ export default function SnapshotSection() {
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+
+    const onPrepareAnchor = (e: Event) => {
+      const href = (e as CustomEvent<{ href?: string }>).detail?.href;
+      if (
+        href === '#skills' ||
+        href === '#projects' ||
+        href === '#architecture' ||
+        href === '#timeline' ||
+        href === '#contact'
+      ) {
+        setShouldLoad(true);
+        observer.disconnect();
+      }
+    };
+    window.addEventListener('portfolio:prepare-anchor', onPrepareAnchor);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('portfolio:prepare-anchor', onPrepareAnchor);
+    };
   }, []);
 
   return (

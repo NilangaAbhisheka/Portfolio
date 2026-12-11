@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 const timelineEntries = [
   {
@@ -31,6 +31,8 @@ const timelineEntries = [
 ];
 
 export default function TimelineSection() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section id="timeline" className="py-24 relative">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#262626] to-transparent" />
@@ -38,10 +40,10 @@ export default function TimelineSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.5 }}
           className="mb-14"
         >
           <p className="text-[10px] font-mono text-[#3b82f6] uppercase tracking-widest mb-3">
@@ -55,16 +57,19 @@ export default function TimelineSection() {
         {/* Timeline */}
         <div className="relative">
           {/* Vertical line */}
-          <div className="absolute left-[68px] top-0 bottom-0 w-px bg-gradient-to-b from-[#3b82f6]/60 via-[#262626] to-transparent hidden sm:block" />
+          <div className="absolute left-[5px] top-0 bottom-0 w-px bg-gradient-to-b from-[#3b82f6]/60 via-[#262626] to-transparent hidden sm:block" />
 
           <div className="space-y-8">
             {timelineEntries.map((entry, i) => (
               <motion.div
                 key={entry.year}
-                initial={{ opacity: 0, x: -20 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.45, delay: i * 0.1 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.45,
+                  delay: prefersReducedMotion ? 0 : i * 0.1,
+                }}
                 className="flex flex-col sm:flex-row gap-4 sm:gap-8 group"
               >
                 {/* Year */}

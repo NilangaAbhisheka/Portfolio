@@ -52,7 +52,7 @@ Verified from `package.json` and `package-lock.json`:
 ## 6. Folder Structure
 
 - `src/app/` — `layout.tsx`, `page.tsx`, `globals.css`, `robots.ts`, `sitemap.ts`, `favicon.ico`
-- `src/sections/` — `HeroSection.tsx`, `SnapshotSection.tsx`, `LazyProjectsSection.tsx`, `ProjectsSection.tsx`, `ArchitectureSection.tsx`, `TimelineSection.tsx` *(orphaned)*, `ContactSection.tsx`
+- `src/sections/` — `HeroSection.tsx`, `SnapshotSection.tsx`, `LazyProjectsSection.tsx`, `ProjectsSection.tsx`, `ArchitectureSection.tsx`, `TimelineSection.tsx`, `ContactSection.tsx`
 - `src/components/shared/` — `Navbar.tsx`, `ProjectCard.tsx`, `ProjectModal.tsx`, `SkillCard.tsx`, `SkillCardGrid.tsx`
 - `src/components/tech/` — `TechGalaxy.tsx`, `TechGalaxyCanvas.tsx`, `TechGalaxyPanel.tsx`
 - `src/components/ui/` — `button.tsx` *(unused)*
@@ -71,7 +71,7 @@ Verified from `package.json` and `package-lock.json`:
 - **`LazyProjectsSection.tsx` → `ProjectsSection.tsx` → `ProjectCard.tsx` / `ProjectModal.tsx`**: Searchable, filterable 3-column grid (9 initial visible, paginated in rows of 3) with a modal displaying full descriptions, ASCII architecture, highlights, challenges, lessons learned, and links.
 - **`ArchitectureSection.tsx`**: Displays 2 initial expandable cards (paginated by 2) pairing `<pre>` ASCII diagrams with project descriptions, top 3 highlights, and technology tags.
 - **`ContactSection.tsx`**: 4-card link grid (GitHub, LinkedIn, Email, Resume) and inline footer.
-- **`TimelineSection.tsx`**: Vertical 2022–2026 career timeline (`05 / Career Timeline`) — currently **not imported** in `src/app/page.tsx`.
+- **`TimelineSection.tsx`**: Vertical 2022–2026 career timeline (`05 / Career Timeline`) rendered between `ArchitectureSection` and `ContactSection` in `src/app/page.tsx`, with `useReducedMotion` support.
 
 ## 8. Feature Inventory
 
@@ -85,7 +85,7 @@ Verified from `package.json` and `package-lock.json`:
 | Architecture Showcase | **Implemented & verified** | `src/sections/ArchitectureSection.tsx` |
 | Contact Links & Resume Download | **Implemented & verified** | `src/sections/ContactSection.tsx`, `public/resume.pdf` |
 | SEO Metadata, `robots.txt`, `sitemap.xml`, OG Image | **Implemented & verified** | `src/app/layout.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts`, `public/og-image.png` |
-| Career Timeline (`05 / Career Timeline`) | **Present in source, not connected** | `src/sections/TimelineSection.tsx` (omitted from `src/app/page.tsx` & `Navbar.tsx`) |
+| Career Timeline (`05 / Career Timeline`) | **Implemented & verified** | `src/sections/TimelineSection.tsx`, `src/app/page.tsx`, `src/components/shared/Navbar.tsx` |
 | Hidden `/admin` Panel | **Planned, not implemented** | `docs/ADMIN_VERCEL.md`, `TASKS.md` |
 | Command Palette (`cmdk`), GitHub Widget, Light/Dark Toggle, Blog | **Planned, not implemented** | `TASKS.md` Phase 4 |
 
@@ -117,9 +117,9 @@ Defined in `src/app/globals.css`:
 ## 13. Accessibility Considerations
 
 - `lighthouse-prod-mobile.json` records **100** Accessibility.
-- `prefers-reduced-motion` is respected in `TechGalaxy` (`useGalaxyPerformance.ts`).
-- `ProjectModal` supports `Escape` key and backdrop click, and locks body scroll.
-- **Gaps observed in code:** `ProjectModal.tsx` lacks `role="dialog"`, `aria-modal="true"`, and focus trapping; `ProjectCard.tsx` uses `<article onClick>` without keyboard semantics; search inputs in `ProjectsSection.tsx` and `TechGalaxy.tsx` lack `aria-label` attributes.
+- `prefers-reduced-motion` is respected in `TechGalaxy` (`useGalaxyPerformance.ts`) and `TimelineSection.tsx` (`useReducedMotion()`).
+- `ProjectModal.tsx` portals to `document.body`, provides `role="dialog"`, `aria-modal="true"`, `aria-labelledby`, `aria-describedby`, `Tab`/`Shift+Tab` focus trapping, `Escape`/button/backdrop close, focus restoration to the triggering control, scrollbar-width compensation, and `<main>` `inert` + `aria-hidden` restriction while open.
+- **Gaps observed in code:** `ProjectCard.tsx` uses `<article onClick>` without keyboard semantics (inner `View Details` `<button>` is keyboard-accessible); search inputs in `ProjectsSection.tsx` and `TechGalaxy.tsx` lack `aria-label` attributes.
 
 ## 14. Performance Considerations
 
@@ -140,11 +140,10 @@ Defined in `src/app/globals.css`:
 
 ## 17. Known Bugs and Technical Debt
 
-1. **Orphaned code:** `src/sections/TimelineSection.tsx` and `src/components/ui/button.tsx` are not imported anywhere.
+1. **Orphaned primitive:** `src/components/ui/button.tsx` is not imported anywhere.
 2. **Duplicated constants:** `categoryColors` is duplicated in `ProjectCard.tsx` and `ProjectModal.tsx`.
-3. **Hardcoded personal copy:** `HeroSection.tsx` and `Navbar.tsx` hardcode name, title, tagline, and `/resume.pdf` instead of reading exclusively from `public/data/personal.json`.
 
-*(Resolved on Dec 11, 2026: P0 ESLint React 19 hook/immutability errors in `src/` and root `tsconfig.json`/`eslint.config.mjs` exclusions for `portfolio - ref/` and `.dist/`.)*
+*(Resolved on Dec 11, 2026: P0 ESLint React 19 hook/immutability errors in `src/`, root `tsconfig.json`/`eslint.config.mjs` exclusions for `portfolio - ref/` and `.dist/`, `TimelineSection` integration (`P1-01`), lazy-section anchor navigation (`P2-07`), and `HeroSection`/`Navbar` wiring to `personal.json` (`P1-03`).)*
 
 ## 18. Future Improvement Opportunities
 

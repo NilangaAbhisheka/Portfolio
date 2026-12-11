@@ -17,7 +17,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 ## 2. Essential Files & Directories
 
 - **App & SEO:** `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css`, `src/app/robots.ts`, `src/app/sitemap.ts`
-- **Sections:** `src/sections/` (`HeroSection.tsx`, `SnapshotSection.tsx`, `LazyProjectsSection.tsx`, `ProjectsSection.tsx`, `ArchitectureSection.tsx`, `ContactSection.tsx`; `TimelineSection.tsx` is currently unwired)
+- **Sections:** `src/sections/` (`HeroSection.tsx`, `SnapshotSection.tsx`, `LazyProjectsSection.tsx`, `ProjectsSection.tsx`, `ArchitectureSection.tsx`, `TimelineSection.tsx`, `ContactSection.tsx`)
 - **Shared Components:** `src/components/shared/` (`Navbar.tsx`, `ProjectCard.tsx`, `ProjectModal.tsx`, `SkillCard.tsx`, `SkillCardGrid.tsx`)
 - **Tech Galaxy:** `src/components/tech/` (`TechGalaxy.tsx`, `TechGalaxyCanvas.tsx`, `TechGalaxyPanel.tsx`)
 - **UI Primitives:** `src/components/ui/` (`button.tsx`)

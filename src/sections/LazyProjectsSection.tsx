@@ -37,7 +37,25 @@ export default function LazyProjectsSection() {
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+
+    const onPrepareAnchor = (e: Event) => {
+      const href = (e as CustomEvent<{ href?: string }>).detail?.href;
+      if (
+        href === '#projects' ||
+        href === '#architecture' ||
+        href === '#timeline' ||
+        href === '#contact'
+      ) {
+        setShouldLoad(true);
+        observer.disconnect();
+      }
+    };
+    window.addEventListener('portfolio:prepare-anchor', onPrepareAnchor);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('portfolio:prepare-anchor', onPrepareAnchor);
+    };
   }, []);
 
   return (

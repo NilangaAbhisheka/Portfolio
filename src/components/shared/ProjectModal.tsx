@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useId, useRef, useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, ArrowLeft } from 'lucide-react';
@@ -18,27 +19,140 @@ const categoryColors: Record<string, string> = {
   Academic: 'bg-[#a1a1aa]/15 text-[#d4d4d8] border-[#a1a1aa]/30',
 };
 
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'textarea:not([disabled])',
+  'input:not([disabled])',
+  'select:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+].join(', ');
+
+function getFocusableElements(container: HTMLElement): HTMLElement[] {
+  return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+    (el) => el.offsetParent !== null || getComputedStyle(el).position === 'fixed',
+  );
+}
+
+const emptySubscribe = () => () => {};
+
 interface ProjectModalProps {
   project: Project | null;
   onClose: () => void;
 }
 
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
-  // Lock background scroll and handle Escape key
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+  const baseId = useId();
+  const titleId = `${baseId}-title`;
+  const descId = `${baseId}-desc`;
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousActiveElementRef = useRef<HTMLElement | null>(null);
+
+  // Lock background scroll, restrict background interaction, trap focus, and restore focus on close
   useEffect(() => {
     if (!project) return;
+
+    previousActiveElementRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+    const prevOverflow = document.body.style.overflow;
+    const prevPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+
     document.body.style.overflow = 'hidden';
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    const mainEl = document.querySelector('main');
+    const prevMainInert = mainEl?.inert ?? false;
+    const prevMainAriaHidden = mainEl?.getAttribute('aria-hidden') ?? null;
+    if (mainEl) {
+      mainEl.inert = true;
+      mainEl.setAttribute('aria-hidden', 'true');
+    }
+
+    const focusRaf = window.requestAnimationFrame(() => {
+      if (closeButtonRef.current) {
+        closeButtonRef.current.focus();
+      } else {
+        dialogRef.current?.focus();
+      }
+    });
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (e.key !== 'Tab') return;
+      const container = dialogRef.current;
+      if (!container) return;
+
+      const focusables = getFocusableElements(container);
+      if (focusables.length === 0) {
+        e.preventDefault();
+        container.focus();
+        return;
+      }
+
+      if (focusables.length === 1) {
+        e.preventDefault();
+        focusables[0].focus();
+        return;
+      }
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+
+      if (e.shiftKey) {
+        if (active === first || !container.contains(active)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || !container.contains(active)) {
+        e.preventDefault();
+        first.focus();
+      }
     };
-    window.addEventListener('keydown', handleKey);
+
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKey);
+      window.cancelAnimationFrame(focusRaf);
+      window.removeEventListener('keydown', handleKeyDown);
+
+      document.body.style.overflow = prevOverflow;
+      document.body.style.paddingRight = prevPaddingRight;
+
+      if (mainEl) {
+        mainEl.inert = prevMainInert;
+        if (prevMainAriaHidden === null) {
+          mainEl.removeAttribute('aria-hidden');
+        } else {
+          mainEl.setAttribute('aria-hidden', prevMainAriaHidden);
+        }
+      }
+
+      const prevFocus = previousActiveElementRef.current;
+      if (prevFocus && prevFocus.isConnected) {
+        prevFocus.focus();
+      }
+      previousActiveElementRef.current = null;
     };
   }, [project, onClose]);
 
-  return (
+  if (!isClient) return null;
+
+  return createPortal(
     <AnimatePresence>
       {project && (
         <>
@@ -63,12 +177,19 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 pointer-events-none"
           >
             <div
-              className="pointer-events-auto w-full sm:max-w-3xl bg-[#111111] border border-[#262626] rounded-t-2xl sm:rounded-2xl overflow-y-auto overscroll-contain max-h-[92dvh] sm:max-h-[88vh] shadow-2xl"
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={titleId}
+              aria-describedby={descId}
+              tabIndex={-1}
+              className="pointer-events-auto w-full sm:max-w-3xl bg-[#111111] border border-[#262626] rounded-t-2xl sm:rounded-2xl overflow-y-auto overscroll-contain max-h-[92dvh] sm:max-h-[88vh] shadow-2xl outline-none"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Top bar */}
               <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 border-b border-[#262626] bg-[#111111]/95 backdrop-blur-sm">
                 <button
+                  type="button"
                   onClick={onClose}
                   className="flex items-center gap-1.5 text-[#a1a1aa] hover:text-white transition-colors text-sm font-medium"
                 >
@@ -76,9 +197,11 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   Back to Projects
                 </button>
                 <button
+                  ref={closeButtonRef}
+                  type="button"
                   onClick={onClose}
                   className="p-1.5 text-[#a1a1aa] hover:text-white hover:bg-white/10 rounded-lg transition-all"
-                  aria-label="Close"
+                  aria-label="Close project details"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -117,7 +240,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                       {project.year}
                     </span>
                   </div>
-                  <h2 className="text-2xl font-bold text-white">{project.title}</h2>
+                  <h2 id={titleId} className="text-2xl font-bold text-white">
+                    {project.title}
+                  </h2>
 
                   {/* Links */}
                   <div className="flex flex-wrap gap-2 mt-3">
@@ -149,7 +274,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   <h3 className="text-[10px] font-mono text-[#3b82f6] uppercase tracking-widest mb-3">
                     Overview
                   </h3>
-                  <p className="text-sm text-[#a1a1aa] leading-relaxed whitespace-pre-line">
+                  <p id={descId} className="text-sm text-[#a1a1aa] leading-relaxed whitespace-pre-line">
                     {project.longDescription || project.description}
                   </p>
                 </section>
@@ -238,6 +363,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           </motion.div>
         </>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }

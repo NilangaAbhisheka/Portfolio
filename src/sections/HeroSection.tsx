@@ -85,6 +85,14 @@ export default function HeroSection() {
     return () => clearInterval(id);
   }, []);
 
+  const nameParts = personal.name.trim().split(/\s+/);
+  const firstNames =
+    nameParts.length > 1 ? nameParts.slice(0, -1).join(' ') : personal.name;
+  const lastName = nameParts.length > 1 ? nameParts[nameParts.length - 1] : '';
+  const taglineLines = personal.tagline.split(/,\s+/).map((part, i, arr) =>
+    i < arr.length - 1 ? `${part},` : part,
+  );
+
   const stats = [
     { label: 'Projects Built', value: personal.stats.projectsBuilt },
     { label: 'Technologies', value: personal.stats.technologies },
@@ -105,27 +113,32 @@ export default function HeroSection() {
             <div>
               <span className="inline-flex items-center gap-2 text-xs font-mono text-[#06b6d4] bg-[#06b6d4]/10 border border-[#06b6d4]/20 px-3 py-1.5 rounded-full">
                 <Zap className="w-3 h-3" />
-                Computer Science Undergraduate
+                {personal.badge}
               </span>
             </div>
 
             <div className="space-y-1">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight tracking-tight">
-                Nilanga Abhisheka
-                <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#3b82f6] to-[#06b6d4]">
-                  Muthukumarana
-                </span>
+                {firstNames}
+                {lastName && (
+                  <>
+                    <br />
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#3b82f6] to-[#06b6d4]">
+                      {lastName}
+                    </span>
+                  </>
+                )}
               </h1>
             </div>
 
             <div>
               <p className="text-lg text-[#a1a1aa] leading-relaxed max-w-md">
-                Building scalable software,
-                <br />
-                intelligent systems,
-                <br />
-                and modern digital experiences.
+                {taglineLines.map((line, i) => (
+                  <span key={line}>
+                    {i > 0 && <br />}
+                    {line}
+                  </span>
+                ))}
               </p>
             </div>
 
@@ -142,7 +155,7 @@ export default function HeroSection() {
                 <ArrowDown className="w-4 h-4" />
               </a>
               <a
-                href="/resume.pdf"
+                href={personal.links.resume}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#262626] hover:border-[#3b82f6]/50 text-[#a1a1aa] hover:text-white font-medium rounded-lg transition-all duration-200 text-sm hover:bg-white/5"

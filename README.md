@@ -8,10 +8,9 @@ A **Mission Control Dashboard** developer portfolio built with Next.js 16 (App R
 - **Interactive Skills Galaxy** (`src/sections/SnapshotSection.tsx`, `src/components/tech/TechGalaxy.tsx`): Viewport-gated `react-force-graph-2d` visualization grouping technologies by domain around a `CORE STACK` hub, with search, category filters, mobile bottom-sheet / desktop detail panel, reduced-motion fallback, and a linked `SkillCardGrid`.
 - **Projects Showcase & Modal** (`src/sections/LazyProjectsSection.tsx`, `src/sections/ProjectsSection.tsx`): Lazy-loaded, searchable, filterable grid of 10 projects across 8 categories (`Full Stack`, `AI/ML`, `Backend`, `Frontend`, `Mobile`, `Enterprise`, `SaaS`, `Academic`), pagination, and a detail modal (`ProjectModal.tsx`) with overview, ASCII architecture, key features, challenges, and lessons learned.
 - **Architecture Showcase** (`src/sections/ArchitectureSection.tsx`): Expandable cards pairing ASCII system diagrams with design rationale and tech stacks.
+- **Career Timeline** (`src/sections/TimelineSection.tsx`): Vertical 2022–2026 milestone timeline (`#timeline`) with `prefers-reduced-motion` support.
 - **Contact & Footer** (`src/sections/ContactSection.tsx`): Direct links to GitHub, LinkedIn, Email, and `/resume.pdf`.
 - **SEO & Crawling** (`src/app/layout.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts`): OpenGraph/Twitter metadata, `og-image.png`, `robots.txt` (disallowing `/admin/`), and `sitemap.xml`.
-
-> **Note:** `src/sections/TimelineSection.tsx` exists in the source tree (`05 / Career Timeline`) but is not currently wired into `src/app/page.tsx` or `Navbar.tsx`.
 
 ## Tech Stack
 
