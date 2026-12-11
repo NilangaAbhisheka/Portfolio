@@ -73,8 +73,11 @@ npm run build
 # Start production server
 npm run start
 
-# Run ESLint (note: see TASKS.md P0-01/P0-02 for current lint issues)
+# Run ESLint
 npm run lint
+
+# Run TypeScript typecheck
+npx tsc --noEmit
 ```
 
 ### Environment Variables

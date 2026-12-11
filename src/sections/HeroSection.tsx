@@ -16,16 +16,13 @@ function CountUp({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true });
-  const [displayed, setDisplayed] = useState('0');
+  const num = parseInt(target.replace(/\D/g, ''), 10);
+  const isNumeric = !isNaN(num);
+  const [displayed, setDisplayed] = useState(isNumeric ? '0' : target);
   const shouldAnimate = startOnMount || isInView;
 
   useEffect(() => {
-    if (!shouldAnimate) return;
-    const num = parseInt(target.replace(/\D/g, ''), 10);
-    if (isNaN(num)) {
-      setDisplayed(target);
-      return;
-    }
+    if (!shouldAnimate || !isNumeric) return;
     const duration = 1200;
     const steps = 40;
     const increment = num / steps;
@@ -40,7 +37,7 @@ function CountUp({
       }
     }, duration / steps);
     return () => clearInterval(timer);
-  }, [shouldAnimate, target]);
+  }, [shouldAnimate, target, num, isNumeric]);
 
   return (
     <span ref={ref}>

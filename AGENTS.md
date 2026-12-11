@@ -56,7 +56,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## 6. Quality & Testing Requirements
 
-- Run `npx eslint src` (note: root `npm run lint` and `npx tsc --noEmit` currently fail until `portfolio - ref/` is excluded per `TASKS.md` `P0-02`).
+- Run `npm run lint` (or `npx eslint src`) and `npx tsc --noEmit` (`portfolio - ref/` and `.dist/` are excluded in `eslint.config.mjs` and `tsconfig.json`).
 - Run `npm run build` after code changes that affect bundling, routing, or types.
 - For UI changes, verify both mobile (`375px`) and desktop layouts and check that `public/images/projects/*.png` and `public/data/*.json` references remain valid.
 - **Never** claim a check passed if it was not run; report actual command output and errors.

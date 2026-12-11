@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, ChevronUp, Search } from 'lucide-react';
 import { projects } from '@/data/projects';
@@ -45,10 +45,6 @@ export default function ProjectsSection() {
     });
   }, [activeFilter, search]);
 
-  useEffect(() => {
-    setVisibleCount(INITIAL_VISIBLE);
-  }, [activeFilter, search]);
-
   const visibleProjects = filtered.slice(0, visibleCount);
   const canShowMore = visibleCount < filtered.length;
   const canShowFewer = visibleCount > INITIAL_VISIBLE;
@@ -81,7 +77,10 @@ export default function ProjectsSection() {
               type="text"
               placeholder="Search projects..."
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setVisibleCount(INITIAL_VISIBLE);
+              }}
               className="w-full bg-[#111111] border border-[#262626] focus:border-[#3b82f6]/50 rounded-lg pl-9 pr-3 py-2 text-sm text-white placeholder-[#a1a1aa] outline-none transition-colors font-sans"
             />
           </div>
@@ -90,7 +89,10 @@ export default function ProjectsSection() {
             {categories.map((cat) => (
               <button
                 key={cat}
-                onClick={() => setActiveFilter(cat)}
+                onClick={() => {
+                  setActiveFilter(cat);
+                  setVisibleCount(INITIAL_VISIBLE);
+                }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 ${
                   activeFilter === cat
                     ? 'bg-[#2563eb] text-white'

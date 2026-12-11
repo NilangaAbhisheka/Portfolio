@@ -17,8 +17,8 @@
 
 | ID | Description | Impact / Reason | Relevant Files | Dependencies | Acceptance Criteria | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **P0-01** | Fix ESLint React 19 hook/immutability errors in `src/` | `npx eslint src` fails with 4 errors (`react-hooks/immutability`, `react-hooks/set-state-in-effect`) and 1 warning | `src/components/tech/TechGalaxyCanvas.tsx`, `src/sections/HeroSection.tsx`, `src/sections/ProjectsSection.tsx`, `src/components/shared/ProjectCard.tsx` | None | `npx eslint src` exits `0` with 0 errors and 0 warnings | **Open** |
-| **P0-02** | Exclude `portfolio - ref/` (and `.dist/`) from root `tsconfig.json` and `eslint.config.mjs` | Root `tsc --noEmit` and `npm run lint` scan the untracked `portfolio - ref/` prototype, producing 8,463 ESLint problems and `TS2307` errors | `tsconfig.json`, `eslint.config.mjs` | None | `npx tsc --noEmit` and `npm run lint` only check the main app and exit `0` | **Open** |
+| **P0-01** | Fix ESLint React 19 hook/immutability errors in `src/` | `npx eslint src` failed with 4 errors (`react-hooks/immutability`, `react-hooks/set-state-in-effect`) and 1 warning | `src/components/tech/TechGalaxyCanvas.tsx`, `src/sections/HeroSection.tsx`, `src/sections/ProjectsSection.tsx`, `src/components/shared/ProjectCard.tsx` | None | `npx eslint src` exits `0` with 0 errors and 0 warnings | **Done** |
+| **P0-02** | Exclude `portfolio - ref/` and `.dist/` from root `tsconfig.json` and `eslint.config.mjs` (and `.gitignore`) | Root `tsc --noEmit` and `npm run lint` scanned the untracked `portfolio - ref/` prototype, producing 8,463 ESLint problems and `TS2307` errors | `tsconfig.json`, `eslint.config.mjs`, `.gitignore` | None | `npx tsc --noEmit` and `npm run lint` only check the main app and exit `0` | **Done** |
 
 ## 2. High-Priority Fixes (P1)
 

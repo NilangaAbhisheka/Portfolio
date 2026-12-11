@@ -29,6 +29,22 @@ interface TechGalaxyCanvasProps {
   graphRef: React.MutableRefObject<ForceGraphMethods | undefined>;
 }
 
+function createClusterForce(pull: number) {
+  let nodes: ForceGraphNode[] = [];
+  const force = () => {
+    for (const node of nodes) {
+      if (isTechNode(node) && node.x != null && node.y != null) {
+        node.vx = (node.vx ?? 0) + (node.clusterX - node.x) * pull;
+        node.vy = (node.vy ?? 0) + (node.clusterY - node.y) * pull;
+      }
+    }
+  };
+  force.initialize = (simNodes: object[]) => {
+    nodes = simNodes as ForceGraphNode[];
+  };
+  return force;
+}
+
 export default function TechGalaxyCanvas({
   graphData,
   dimensions,
@@ -72,6 +88,8 @@ export default function TechGalaxyCanvas({
         if (kind === 'hub-core') return 0.5;
         return 0.2;
       });
+
+    fg.d3Force('cluster', createClusterForce(perf.isMobile ? 0.01 : 0.014));
   }, [dimensions, graphData, graphRef, perf.isMobile]);
 
   useEffect(() => {
@@ -108,13 +126,6 @@ export default function TechGalaxyCanvas({
     for (const node of graphData.nodes) {
       if (node.x != null && node.y != null) {
         positions[node.id] = { x: node.x, y: node.y };
-      }
-      if (isTechNode(node) && node.x != null && node.y != null) {
-        const dx = node.clusterX - node.x;
-        const dy = node.clusterY - node.y;
-        const pull = perf.isMobile ? 0.01 : 0.014;
-        node.vx = (node.vx ?? 0) + dx * pull;
-        node.vy = (node.vy ?? 0) + dy * pull;
       }
     }
     onPositionsUpdate(positions);

@@ -140,14 +140,11 @@ Defined in `src/app/globals.css`:
 
 ## 17. Known Bugs and Technical Debt
 
-1. **ESLint errors in `src/` (`npx eslint src` fails with 4 errors, 1 warning):**
-   - `src/components/tech/TechGalaxyCanvas.tsx:116,165` (`react-hooks/immutability`)
-   - `src/sections/HeroSection.tsx:26` (`react-hooks/set-state-in-effect`)
-   - `src/sections/ProjectsSection.tsx:49` (`react-hooks/set-state-in-effect`)
-   - `src/components/shared/ProjectCard.tsx:7` (`GithubIcon` unused warning)
-2. **Root tooling scans `portfolio - ref/`:** `tsconfig.json` and `eslint.config.mjs` do not exclude `portfolio - ref/`, causing `tsc --noEmit` and `npm run lint` to fail on the untracked reference prototype.
-3. **Orphaned code:** `src/sections/TimelineSection.tsx` and `src/components/ui/button.tsx` are not imported anywhere.
-4. **Duplicated constants:** `categoryColors` is duplicated in `ProjectCard.tsx` and `ProjectModal.tsx`.
+1. **Orphaned code:** `src/sections/TimelineSection.tsx` and `src/components/ui/button.tsx` are not imported anywhere.
+2. **Duplicated constants:** `categoryColors` is duplicated in `ProjectCard.tsx` and `ProjectModal.tsx`.
+3. **Hardcoded personal copy:** `HeroSection.tsx` and `Navbar.tsx` hardcode name, title, tagline, and `/resume.pdf` instead of reading exclusively from `public/data/personal.json`.
+
+*(Resolved on Dec 11, 2026: P0 ESLint React 19 hook/immutability errors in `src/` and root `tsconfig.json`/`eslint.config.mjs` exclusions for `portfolio - ref/` and `.dist/`.)*
 
 ## 18. Future Improvement Opportunities
 
