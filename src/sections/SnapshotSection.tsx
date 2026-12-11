@@ -38,7 +38,7 @@ export default function SnapshotSection() {
           observer.disconnect();
         }
       },
-      { rootMargin: '400px 0px', threshold: 0 },
+      { rootMargin: '0px', threshold: 0.01 },
     );
 
     observer.observe(el);

@@ -1,7 +1,8 @@
 # Production Performance & Lighthouse Audit (`docs/PERFORMANCE_AUDIT.md`)
 
 **Audit Date:** December 11, 2026
-**Build Target:** `main` at `154976d` + uncommitted `P1-02` dependency cleanup (`npm run build`, Next.js `16.2.9` Turbopack, `npx next start -p 3000`)
+**Latest Verified Target (`P2-03`):** `88f9f58` + uncommitted `P2-03` mobile JS optimization (`npm run build`, Next.js `16.2.9` Turbopack, `npx next start -p 3000`)
+**Prior Baseline Target (`P1-05`):** `154976d` + `P1-02` (historical baseline retained below)
 **Lighthouse Version:** `12.8.2`
 **Browser:** Chrome `136.0.0.0` (headless)
 **Target URL:** `http://localhost:3000`
@@ -80,7 +81,17 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | `lighthouse-mobile.json` (Pre-tuning) | 41 | 91 | 96 | 100 | 1.3 s | 11.2 s | 3,250 ms | 0.013 | Earlier codebase |
 | `lighthouse-prod-mobile.json` (June 2026) | 78 | 100 | 96 | 100 | 1.3 s | 3.6 s | 400 ms | 0 | `375px` screen, prior to Timeline/Modal/Navbar updates |
-| **Dec 11, 2026 Mobile Median (5 runs)** | **61** | **95** | **100** | **100** | **1.2 s** | **3.4 s** | **2,740 ms** | **0** | `412×823` default LH mobile, `154976d` + `P1-02` |
+| Dec 11, 2026 Mobile Median (`154976d` + `P1-02`, 5 runs) | 61 | 95 | 100 | 100 | 1.2 s | 3.4 s | 2,740 ms | 0 | `412×823` default LH mobile, pre-`P1-06` |
+| Dec 11, 2026 Mobile Median (`88f9f58` baseline, 5 runs) | 66 | 100 | 100 | 100 | 1.2 s | 2.4 s | 1,620 ms | 0 | `412×823` default LH mobile, post-`P1-06` |
+| **Dec 11, 2026 Mobile Median (Post-`P2-03`, 5 runs)** | **76** | **100** | **100** | **100** | **1.1 s** | **3.2 s** | **640 ms** | **0** | `412×823` default LH mobile (`SI 2.2 s`) |
+
+### Post-`P2-03` Individual Runs (`88f9f58` + `P2-03`)
+
+- **Mobile (5 runs):** Perf `[77, 69, 76, 78, 71]` (Median **76**), A11y **100**, BP **100**, SEO **100** | FCP `[1.1, 1.2, 1.1, 1.1, 1.2 s]` (**1.1 s**) | LCP `[3.2, 3.3, 3.4, 3.2, 3.2 s]` (**3.2 s**) | TBT `[640, 1130, 640, 610, 970 ms]` (**640 ms**, `-60.5%` vs `1,620 ms`) | CLS **0** | SI `[2.3, 2.2, 2.0, 2.0, 2.2 s]` (**2.2 s**).
+- **Desktop (3 runs, initial):** Perf `[68, 91, 98]` (Median **91**), A11y **100**, BP **100**, SEO **100** | FCP `[1.2, 0.9, 0.3 s]` (**0.9 s**) | LCP `[1.3, 1.2, 0.7 s]` (**1.2 s**) | TBT `[590, 100, 110 ms]` (**110 ms**) | CLS **0.005** | SI `[1.9, 2.1, 0.9 s]` (**1.9 s**).
+- **Desktop (5 controlled warm runs, post-progressive-enhancement):** Perf `[84, 100, 94, 79, 92]` (Median **92**), A11y **100** | FCP `[0.6, 0.3, 0.7, 0.5, 0.4 s]` (**0.5 s**) | LCP `[1.0, 0.7, 1.2, 1.0, 0.9 s]` (**1.0 s**) | TBT `[320, 30, 110, 420, 210 ms]` (**210 ms**) | CLS **0.005** | TTFB `20–50 ms`. Desktop variance (`79–100`) reflects host CPU TBT scheduling (`30–420 ms`), not cold-start TTFB.
+- **Mobile LCP Breakdown (`<p class="text-lg ...">`):** Simulated LCP increased from `2.4 s` (pre-`P2-03` median) to `3.2 s` (post-`P2-03` median), while median `elementRenderDelay` improved (`1,012 ms` → `867 ms`), resource load delay/duration remained N/A (text LCP), and the LCP element remained unchanged. The cause of the simulated LCP increase is inconclusive from the available Lighthouse JSON data.
+- **Chunk & Network Proof:** Initial `<script>` tags on `/` dropped from `10` (`798.9 KB` raw / `223.2 KB` transfer) to `8` (`675.6 KB` raw / `170.2 KB` transfer). Both `framer-motion` (`02597tofpuv0b.js`, `121.5 KB`) and `TechGalaxy` (`2j0l0wocx25o1.js`, `29.1 KB`) are absent at `scrollY = 0` and load only on scroll or anchor navigation (`SnapshotSection` `rootMargin: '0px'`, `threshold: 0.01`). Mobile `scriptEvaluation` dropped `3,586 ms -> 1,418 ms`.
 
 *(Note: Differences vs. `lighthouse-prod-mobile.json` reflect both `412×823` vs. `375px` configuration, Lighthouse `12.8.2` scoring, and newly added `TimelineSection` / `Navbar` scroll tracking / `ProjectModal` portal code.)*
 
@@ -89,6 +100,6 @@
 ## 7. Prioritized Recommendations
 
 1. **[P1 / Implemented & Verified in `P1-06`] Fix `View Projects` CTA contrast (`HeroSection.tsx`):** Updated `bg-[#3b82f6] hover:bg-[#2563eb]` to `bg-[#2563eb] hover:bg-[#1d4ed8]` (`5.17:1` resting, `6.70:1` hover). Re-verified via 3 mobile + 3 desktop Lighthouse Accessibility runs: all 6 scored **100** (`color-contrast: 1`).
-2. **[P2 / Low Risk] Remove `framer-motion` from `HeroSection.tsx` (`P2-03`):** Convert Hero dashboard/pulse/bounce animations to CSS to cut initial JS scripting and improve mobile TBT/Performance toward `90+`.
+2. **[P2 / Implemented & Verified in `P2-03`] Remove `framer-motion` from eager sections & tighten `SnapshotSection` `rootMargin`:** Converted `HeroSection.tsx`, `ArchitectureSection.tsx`, `TimelineSection.tsx`, and `ContactSection.tsx` to CSS animations + `useRevealOnScroll`, switched `CountUp` to `requestAnimationFrame`, and set `SnapshotSection` to `rootMargin: '0px', threshold: 0.01`. Cut initial JS transfer by `53.1 KB` and mobile TBT median by `60.5%` (`1,620 ms -> 640 ms`), raising mobile Perf median `66 -> 76`.
 3. **[P3 / Low Risk] Compress raw `public/images/projects/*.png` sources:** Even though `/_next/image` serves `23–37 KB` AVIFs, shrinking the `1.6–2.1 MB` source PNGs reduces repo size and build/optimization CPU.
 4. **[P3 / Low Risk] Run `@next/bundle-analyzer` (`P3-01`):** Inspect remaining `unused-javascript` chunks.

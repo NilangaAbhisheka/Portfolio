@@ -1,8 +1,9 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import type { CSSProperties } from 'react';
 import { Mail, FileText } from 'lucide-react';
 import { personal } from '@/data/personal';
+import { useRevealOnScroll } from '@/hooks/useRevealOnScroll';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
 const links = [
@@ -34,18 +35,14 @@ const links = [
 ];
 
 export default function ContactSection() {
+  const sectionRef = useRevealOnScroll<HTMLElement>();
+
   return (
-    <section id="contact" className="py-24 relative">
+    <section ref={sectionRef} id="contact" className="py-24 relative">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#262626] to-transparent" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-12 text-center"
-        >
+        <div data-reveal="" className="mb-12 text-center">
           <p className="text-[10px] font-mono text-[#3b82f6] uppercase tracking-widest mb-3">
             06 / Contact
           </p>
@@ -55,13 +52,11 @@ export default function ContactSection() {
           <p className="text-[#a1a1aa] max-w-md mx-auto">
             Open to internships, graduate roles, and interesting problems.
           </p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.15 }}
+        <div
+          data-reveal=""
+          style={{ '--reveal-delay': '0.15s' } as CSSProperties}
           className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto"
         >
           {links.map(({ label, icon: Icon, href, description, mono }) => (
@@ -88,13 +83,11 @@ export default function ContactSection() {
               </div>
             </a>
           ))}
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
+        <div
+          data-reveal=""
+          style={{ '--reveal-delay': '0.3s' } as CSSProperties}
           className="mt-16 pt-8 border-t border-[#262626] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#a1a1aa] font-mono"
         >
           <span>© {new Date().getFullYear()} Nilanga Abhisheka Muthukumarana</span>
@@ -102,7 +95,7 @@ export default function ContactSection() {
             <span className="w-1.5 h-1.5 rounded-full bg-[#06b6d4] animate-pulse" />
             All systems operational
           </span>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

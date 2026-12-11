@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import type { CSSProperties } from 'react';
+import { useRevealOnScroll } from '@/hooks/useRevealOnScroll';
 
 const timelineEntries = [
   {
@@ -31,28 +32,22 @@ const timelineEntries = [
 ];
 
 export default function TimelineSection() {
-  const prefersReducedMotion = useReducedMotion();
+  const sectionRef = useRevealOnScroll<HTMLElement>();
 
   return (
-    <section id="timeline" className="py-24 relative">
+    <section ref={sectionRef} id="timeline" className="py-24 relative">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#262626] to-transparent" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.5 }}
-          className="mb-14"
-        >
+        <div data-reveal="" className="mb-14">
           <p className="text-[10px] font-mono text-[#3b82f6] uppercase tracking-widest mb-3">
             05 / Career Timeline
           </p>
           <h2 className="text-2xl sm:text-3xl font-bold text-white">
             The Journey So Far
           </h2>
-        </motion.div>
+        </div>
 
         {/* Timeline */}
         <div className="relative">
@@ -61,15 +56,10 @@ export default function TimelineSection() {
 
           <div className="space-y-8">
             {timelineEntries.map((entry, i) => (
-              <motion.div
+              <div
                 key={entry.year}
-                initial={prefersReducedMotion ? false : { opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{
-                  duration: prefersReducedMotion ? 0 : 0.45,
-                  delay: prefersReducedMotion ? 0 : i * 0.1,
-                }}
+                data-reveal="left"
+                style={{ '--reveal-delay': `${i * 0.1}s` } as CSSProperties}
                 className="flex flex-col sm:flex-row gap-4 sm:gap-8 group"
               >
                 {/* Year */}
@@ -87,7 +77,7 @@ export default function TimelineSection() {
                   </h3>
                   <p className="text-xs text-[#a1a1aa] leading-relaxed">{entry.body}</p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

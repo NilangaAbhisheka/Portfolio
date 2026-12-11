@@ -122,9 +122,10 @@ Defined in `src/app/globals.css`:
 
 ## 14. Performance Considerations
 
-- Viewport-gating `TechGalaxy` (`SnapshotSection.tsx`) and `ProjectsSection` (`LazyProjectsSection.tsx`) defers heavy JS and image requests (`0` project images downloaded on initial load; `/_next/image` serves `23.2–37.0 KB` `image/avif` when scrolled into view).
-- Dec 11, 2026 production Lighthouse medians (`12.8.2`, see [PERFORMANCE_AUDIT.md](PERFORMANCE_AUDIT.md)): **Mobile Perf `61`** (`LCP 3.4 s`, `TBT 2,740 ms`, `CLS 0`) and **Desktop Perf `88`** (`LCP 1.0 s`, `TBT 170 ms`, `CLS 0.005`).
-- **Remaining opportunities:** Replace `framer-motion` on `HeroSection.tsx` with CSS animations (`P2-03`), fix `View Projects` contrast (`P1-06`), and inspect remaining chunks with `@next/bundle-analyzer` (`P3-01`).
+- Viewport-gating `TechGalaxy` (`SnapshotSection.tsx`, `rootMargin: '0px'`, `threshold: 0.01`) and `ProjectsSection` (`LazyProjectsSection.tsx`) defers `framer-motion`, `react-force-graph-2d`, and project cover images (`0` project images and `0` deferred chunks loaded at `scrollY = 0`; `/_next/image` serves `23.2–37.0 KB` `image/avif` when scrolled into view).
+- Eager initial-route sections (`HeroSection`, `ArchitectureSection`, `TimelineSection`, `ContactSection`) use CSS animations + progressive-enhancement `useRevealOnScroll` (`src/hooks/useRevealOnScroll.ts`, visible by default and `.reveal-pending` applied only after `IntersectionObserver` initializes) and `requestAnimationFrame` `CountUp`, keeping `framer-motion` out of the initial route payload (`P2-03`). As a deliberate trade-off to avoid keeping `AnimatePresence` in the initial bundle, `ArchitectureSection` `Show more` animates newly added cards in via `useRevealOnScroll`, while `Show fewer` unmounts collapsed cards immediately.
+- Dec 11, 2026 production Lighthouse medians (`12.8.2`, see [PERFORMANCE_AUDIT.md](PERFORMANCE_AUDIT.md)): **Mobile Perf `76`** (`LCP 3.2 s`, `TBT 640 ms`, `CLS 0`, `SI 2.2 s`) and **Desktop Perf `91`** (`LCP 1.2 s`, `TBT 110 ms`, `CLS 0.005`).
+- **Remaining opportunities:** Inspect remaining chunks with `@next/bundle-analyzer` (`P3-01`).
 
 ## 15. Deployment Architecture
 

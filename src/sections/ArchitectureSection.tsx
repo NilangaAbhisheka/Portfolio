@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, type CSSProperties } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { projects } from '@/data/projects';
+import { useRevealOnScroll } from '@/hooks/useRevealOnScroll';
 import type { Project } from '@/types';
 
 const architectureProjects = projects.filter((p) => p.architecture);
@@ -13,11 +13,9 @@ const VISIBLE_INCREMENT = 2;
 
 function ArchitectureCard({ project, index }: { project: Project; index: number }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.5, delay: index * 0.08 }}
+    <div
+      data-reveal=""
+      style={{ '--reveal-delay': `${(index % 2) * 0.08}s` } as CSSProperties}
       className="bg-[#111111] border border-[#262626] rounded-xl overflow-hidden"
     >
       <div className="flex items-center justify-between px-5 py-4 border-b border-[#262626] bg-[#0d0d0d]">
@@ -74,29 +72,24 @@ function ArchitectureCard({ project, index }: { project: Project; index: number 
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
 export default function ArchitectureSection() {
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
+  const sectionRef = useRevealOnScroll<HTMLElement>(visibleCount);
 
   const visibleProjects = architectureProjects.slice(0, visibleCount);
   const canShowMore = visibleCount < architectureProjects.length;
   const canShowFewer = visibleCount > INITIAL_VISIBLE;
 
   return (
-    <section id="architecture" className="py-24 relative">
+    <section ref={sectionRef} id="architecture" className="py-24 relative">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#262626] to-transparent" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-14"
-        >
+        <div data-reveal="" className="mb-14">
           <p className="text-[10px] font-mono text-[#3b82f6] uppercase tracking-widest mb-3">
             04 / Architecture Showcase
           </p>
@@ -106,23 +99,12 @@ export default function ArchitectureSection() {
           <p className="mt-3 text-[#a1a1aa] max-w-lg">
             Architecture diagrams for every project — with the reasoning behind each design decision.
           </p>
-        </motion.div>
+        </div>
 
         <div className="space-y-8">
-          <AnimatePresence mode="popLayout">
-            {visibleProjects.map((project, i) => (
-              <motion.div
-                key={project.slug}
-                layout
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.35, ease: 'easeOut' }}
-              >
-                <ArchitectureCard project={project} index={i} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
+          {visibleProjects.map((project, i) => (
+            <ArchitectureCard key={project.slug} project={project} index={i} />
+          ))}
         </div>
 
         {(canShowMore || canShowFewer) && (
