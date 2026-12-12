@@ -59,7 +59,7 @@ Verified from `package.json` and `package-lock.json`:
 - `src/hooks/` — `useGalaxyPerformance.ts`
 - `src/lib/` — `galaxyUtils.ts`, `skillCategoryMap.ts`, `utils.ts`
 - `src/types/` — `index.ts`
-- `public/` — `data/{personal,projects}.json`, `images/projects/*.png` (10 files), `og-image.png`, `resume.pdf`
+- `public/` — `data/{personal,projects}.json`, `images/projects/*.webp` (10 files), `og-image.png` (`1200×630`), `resume.pdf`
 - `docs/` — `PROJECT_REPORT.md`, `INFORMATION.md`, `UI_UX_RECOMMENDATIONS.md`, `ADMIN_VERCEL.md`, `MOBILE_QA.md`
 
 ## 7. Component Responsibilities
@@ -90,7 +90,7 @@ Verified from `package.json` and `package-lock.json`:
 
 ## 9. Data Architecture
 
-- **`public/data/projects.json`**: Array of 10 `Project` objects (`cravesdt`, `spendwise`, `traceiq`, `warehouse-management`, `edumanager`, `storymancer`, `villageconnect`, `moviemind`, `motormart`, `eventgo`). 6 are marked `featured: true`. All 10 `coverImage` paths resolve to existing PNGs in `public/images/projects/`.
+- **`public/data/projects.json`**: Array of 10 `Project` objects (`cravesdt`, `spendwise`, `traceiq`, `warehouse-management`, `edumanager`, `storymancer`, `villageconnect`, `moviemind`, `motormart`, `eventgo`). 6 are marked `featured: true`. All 10 `coverImage` paths resolve to existing WebPs in `public/images/projects/`.
 - **`public/data/personal.json`**: `PersonalDetails` object (`name`, `title`, `tagline`, `availability`, `currentFocus`, `stats`, `links`, `bio`).
 - **`src/data/skills.ts` & `src/data/techGraph.ts`**: Define `skillCategories` (6 domains) and `techGraph` nodes/links. `galaxyUtils.ts` enriches graph nodes dynamically by matching technology names against `projects.json` and `skills.ts`.
 - **Duplication Note:** `HeroSection.tsx` and `Navbar.tsx` hardcode name, title, tagline, and `/resume.pdf` instead of reading exclusively from `personal.json`. `TimelineSection.tsx` hardcodes its entries inline.
@@ -122,10 +122,10 @@ Defined in `src/app/globals.css`:
 
 ## 14. Performance Considerations
 
-- Viewport-gating `TechGalaxy` (`SnapshotSection.tsx`, `rootMargin: '0px'`, `threshold: 0.01`) and `ProjectsSection` (`LazyProjectsSection.tsx`) defers `framer-motion`, `react-force-graph-2d`, and project cover images (`0` project images and `0` deferred chunks loaded at `scrollY = 0`; `/_next/image` serves `23.2–37.0 KB` `image/avif` when scrolled into view).
-- Eager initial-route sections (`HeroSection`, `ArchitectureSection`, `TimelineSection`, `ContactSection`) use CSS animations + progressive-enhancement `useRevealOnScroll` (`src/hooks/useRevealOnScroll.ts`, visible by default and `.reveal-pending` applied only after `IntersectionObserver` initializes) and `requestAnimationFrame` `CountUp`, keeping `framer-motion` out of the initial route payload (`P2-03`). As a deliberate trade-off to avoid keeping `AnimatePresence` in the initial bundle, `ArchitectureSection` `Show more` animates newly added cards in via `useRevealOnScroll`, while `Show fewer` unmounts collapsed cards immediately.
-- Dec 11, 2026 production Lighthouse medians (`12.8.2`, see [PERFORMANCE_AUDIT.md](PERFORMANCE_AUDIT.md)): **Mobile Perf `76`** (`LCP 3.2 s`, `TBT 640 ms`, `CLS 0`, `SI 2.2 s`) and **Desktop Perf `91`** (`LCP 1.2 s`, `TBT 110 ms`, `CLS 0.005`).
-- **Remaining opportunities:** Inspect remaining chunks with `@next/bundle-analyzer` (`P3-01`).
+- Viewport-gating `TechGalaxy` (`SnapshotSection.tsx`, `rootMargin: '0px'`, `threshold: 0.01`) and `ProjectsSection` (`LazyProjectsSection.tsx`) defers `framer-motion` (`121.5 KB` raw), `react-force-graph-2d` (`186.5 KB` raw), and project cover images (`0` project images and `0` deferred chunks loaded at `scrollY = 0`; `/_next/image` serves AVIF when scrolled into view). In `P3-01`, source project covers were converted to `public/images/projects/*.webp` (`1.89 MiB` total, down from `18.04 MiB` PNG) and `public/og-image.png` was resized to `1200×630` (`261.3 KB`, `-88.8%` total raster image weight) — a repository source-asset storage optimization rather than a demonstrated runtime Lighthouse improvement.
+- Eager initial-route sections (`HeroSection`, `ArchitectureSection`, `TimelineSection`, `ContactSection`) use CSS animations + progressive-enhancement `useRevealOnScroll` (`src/hooks/useRevealOnScroll.ts`, visible by default and `.reveal-pending` applied only after `IntersectionObserver` initializes) and `requestAnimationFrame` `CountUp`, keeping `framer-motion` out of the initial route payload (`P2-03`, committed in `fcf49e3`). As a deliberate trade-off to avoid keeping `AnimatePresence` in the initial bundle, `ArchitectureSection` `Show more` animates newly added cards in via `useRevealOnScroll`, while `Show fewer` unmounts collapsed cards immediately.
+- Production Lighthouse medians (`12.8.2`, see [PERFORMANCE_AUDIT.md](PERFORMANCE_AUDIT.md)): latest (`fcf49e3` with uncommitted `P3-01` changes applied) **Mobile Perf `74`** (`LCP 3.29 s`, `TBT 765 ms`, `CLS 0`, `SI 2.28 s`) and **Desktop Perf `98`** (`LCP 0.82 s`, `TBT 95 ms`, `CLS 0.0053`, `SI 0.92 s`); historical `P2-03` (`88f9f58` + `P2-03`) recorded **Mobile Perf `76`** (`LCP 3.2 s`, `TBT 640 ms`), an initial 3-run **Desktop Perf `91`** median (`LCP 1.2 s`, `TBT 110 ms`), and a separate later set of 5 controlled warm desktop runs with a **Desktop Perf `92`** median (`LCP 1.0 s`, `TBT 210 ms`).
+- **Remaining opportunities:** Opt-in Turbopack bundle inspection is available via `npm run analyze` (`next experimental-analyze`).
 
 ## 15. Deployment Architecture
 

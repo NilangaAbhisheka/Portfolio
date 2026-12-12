@@ -23,7 +23,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - **UI Primitives:** `src/components/ui/` (`button.tsx`)
 - **Data & Types:** `public/data/projects.json`, `public/data/personal.json`, `src/data/{projects,personal,skills,techGraph}.ts`, `src/types/index.ts`
 - **Hooks & Utils:** `src/hooks/useGalaxyPerformance.ts`, `src/lib/{galaxyUtils,skillCategoryMap,utils}.ts`
-- **Static Assets:** `public/images/projects/*.png` (10 images), `public/og-image.png`, `public/resume.pdf`
+- **Static Assets:** `public/images/projects/*.webp` (10 images), `public/og-image.png`, `public/resume.pdf`
 - **Documentation:** `README.md`, `TASKS.md`, `docs/{PROJECT_REPORT,INFORMATION,UI_UX_RECOMMENDATIONS,MOBILE_QA,ADMIN_VERCEL}.md`
 
 ## 3. Development Workflow
@@ -58,7 +58,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 - Run `npm run lint` (or `npx eslint src`) and `npx tsc --noEmit` (`portfolio - ref/` and `.dist/` are excluded in `eslint.config.mjs` and `tsconfig.json`).
 - Run `npm run build` after code changes that affect bundling, routing, or types.
-- For UI changes, verify both mobile (`375px`) and desktop layouts and check that `public/images/projects/*.png` and `public/data/*.json` references remain valid.
+- For UI changes, verify both mobile (`375px`) and desktop layouts and check that `public/images/projects/*.webp` and `public/data/*.json` references remain valid.
 - **Never** claim a check passed if it was not run; report actual command output and errors.
 
 ## 7. Change Safety

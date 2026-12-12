@@ -46,7 +46,7 @@
       "Building a modular NestJS backend made it easier to extend the platform with new business modules without impacting existing functionality"
     ],
     "githubUrl": "https://github.com/NilangaAbhisheka/cravesDT.git",
-    "coverImage": "/images/projects/cravesdt.png",
+    "coverImage": "/images/projects/cravesdt.webp",
     "year": 2025
   },
   {
@@ -77,7 +77,7 @@
       "Building the anomaly classifier as a separate service rather than embedding it in the prediction API made A/B testing model improvements significantly easier"
     ],
     "githubUrl": "https://github.com/NilangaAbhisheka/SpendWise--a-smart-personal-finance.git",
-    "coverImage": "/images/projects/spendwise.png",
+    "coverImage": "/images/projects/spendwise.webp",
     "year": 2026
   },
   {
@@ -108,7 +108,7 @@
       "Confidence thresholds for facial recognition must be configurable per use case — a missing-person search should tolerate lower confidence than a high-security verification"
     ],
     "githubUrl": "https://github.com/NilangaAbhisheka/TraceIQ.git",
-    "coverImage": "/images/projects/traceiq.png",
+    "coverImage": "/images/projects/traceiq.webp",
     "year": 2025
   },
   {
@@ -137,7 +137,7 @@
       "A denormalised MongoDB schema optimised for reads made the inventory queries fast but required careful event-sourced writes to keep data consistent across locations"
     ],
     "githubUrl": "https://github.com/NilangaAbhisheka/Warehouse_Management_System.git",
-    "coverImage": "/images/projects/warehouse-management.png",
+    "coverImage": "/images/projects/warehouse-management.webp",
     "year": 2024
   },
   {
@@ -164,7 +164,7 @@
       "GitHub Actions dramatically simplifies CI/CD for Java projects once you have the Maven caching configured correctly — cold builds went from 4 minutes to under 90 seconds"
     ],
     "githubUrl": "https://github.com/sasantha1/EduManager.git",
-    "coverImage": "/images/projects/edumanager.png",
+    "coverImage": "/images/projects/edumanager.webp",
     "year": 2025
   },
   {
@@ -191,7 +191,7 @@
       "LLM re-ranking after vector retrieval meaningfully improves recommendation quality for narrative content because story themes don't compress well into vectors alone"
     ],
     "githubUrl": "https://github.com/NilangaAbhisheka/-StoryMancer.git",
-    "coverImage": "/images/projects/storymancer.png",
+    "coverImage": "/images/projects/storymancer.webp",
     "year": 2026
   },
   {
@@ -218,7 +218,7 @@
       "Push notifications for government announcements need granular opt-in categories — blanket notifications caused high uninstall rates in early testing"
     ],
     "githubUrl": "https://github.com/induwara-dissanayake/MAD.git",
-    "coverImage": "/images/projects/villageconnect.png",
+    "coverImage": "/images/projects/villageconnect.webp",
     "year": 2024,
     "architecture": "Flutter App (Riverpod)\n      │\n      ▼\n  Firebase Auth\n      │\n ┌────┴────┐\n ▼         ▼\nFirestore   FCM\n(real-time) (push)"
   },
@@ -245,7 +245,7 @@
       "Matrix factorisation hyperparameters (latent dimensions, regularisation) had more impact on recommendation quality than the choice between SVD implementations"
     ],
     "githubUrl": "https://github.com/NilangaAbhisheka/movie-mind.git",
-    "coverImage": "/images/projects/moviemind.png",
+    "coverImage": "/images/projects/moviemind.webp",
     "year": 2023,
     "architecture": "Rating Dataset\n      │\n      ▼\nFeature Engineering\n      │\n ┌────┴─────┐\n ▼          ▼\nSVD CF    Content-Based\n      │\n      ▼\nHybrid Recommender"
   },
@@ -272,7 +272,7 @@
       "Storing bid history as an append-only log rather than overwriting the current bid made dispute resolution and audit trails straightforward"
     ],
     "githubUrl": "https://github.com/NilangaAbhisheka/MotorMart.git",
-    "coverImage": "/images/projects/motormart.png",
+    "coverImage": "/images/projects/motormart.webp",
     "year": 2024,
     "architecture": "React Frontend\n      │\n      ▼\nASP.NET Core API\n      │\n SignalR Hub\n      │\n    MySQL"
   },
@@ -299,7 +299,7 @@
       "Client-side filtering with useMemo was sufficient for hundreds of events — premature backend pagination would have added complexity without benefit at this scale"
     ],
     "githubUrl": "https://github.com/Isuruzenith/EventGo.git",
-    "coverImage": "/images/projects/eventgo.png",
+    "coverImage": "/images/projects/eventgo.webp",
     "year": 2023,
     "architecture": "Next.js App\n      │\n      ▼\nEvent / RSVP Layer\n      │\nClient State\n(filters, seats)"
   }

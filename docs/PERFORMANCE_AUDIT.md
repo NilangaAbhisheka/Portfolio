@@ -1,8 +1,8 @@
 # Production Performance & Lighthouse Audit (`docs/PERFORMANCE_AUDIT.md`)
 
-**Audit Date:** December 11, 2026
-**Latest Verified Target (`P2-03`):** `88f9f58` + uncommitted `P2-03` mobile JS optimization (`npm run build`, Next.js `16.2.9` Turbopack, `npx next start -p 3000`)
-**Prior Baseline Target (`P1-05`):** `154976d` + `P1-02` (historical baseline retained below)
+**Audit Date:** December 12, 2026
+**Latest Verified Target (`P3-01`):** `fcf49e3` + uncommitted `P3-01` image optimization & `analyze` script (`npm run build`, Next.js `16.2.9` Turbopack, `npx next start -p 3000`)
+**Prior Baseline Targets:** `88f9f58` + `P2-03` (`fcf49e3`), `154976d` + `P1-02` (`P1-05`) (historical baselines retained below)
 **Lighthouse Version:** `12.8.2`
 **Browser:** Chrome `136.0.0.0` (headless)
 **Target URL:** `http://localhost:3000`
@@ -101,5 +101,4 @@
 
 1. **[P1 / Implemented & Verified in `P1-06`] Fix `View Projects` CTA contrast (`HeroSection.tsx`):** Updated `bg-[#3b82f6] hover:bg-[#2563eb]` to `bg-[#2563eb] hover:bg-[#1d4ed8]` (`5.17:1` resting, `6.70:1` hover). Re-verified via 3 mobile + 3 desktop Lighthouse Accessibility runs: all 6 scored **100** (`color-contrast: 1`).
 2. **[P2 / Implemented & Verified in `P2-03`] Remove `framer-motion` from eager sections & tighten `SnapshotSection` `rootMargin`:** Converted `HeroSection.tsx`, `ArchitectureSection.tsx`, `TimelineSection.tsx`, and `ContactSection.tsx` to CSS animations + `useRevealOnScroll`, switched `CountUp` to `requestAnimationFrame`, and set `SnapshotSection` to `rootMargin: '0px', threshold: 0.01`. Cut initial JS transfer by `53.1 KB` and mobile TBT median by `60.5%` (`1,620 ms -> 640 ms`), raising mobile Perf median `66 -> 76`.
-3. **[P3 / Low Risk] Compress raw `public/images/projects/*.png` sources:** Even though `/_next/image` serves `23–37 KB` AVIFs, shrinking the `1.6–2.1 MB` source PNGs reduces repo size and build/optimization CPU.
-4. **[P3 / Low Risk] Run `@next/bundle-analyzer` (`P3-01`):** Inspect remaining `unused-javascript` chunks.
+3. **[P3 / Implemented & Verified in `P3-01`] Optimize source images & add Turbopack bundle analysis:** Converted all 10 `public/images/projects/*.png` (`18.04 MiB`) to `.webp` (`1.89 MiB`, `quality: 88`) and resized `public/og-image.png` (`1731×909`, `1.23 MiB` → `1200×630`, `261.3 KB`), reducing total raster image storage from `19.26 MiB` to `2.15 MiB` (`-88.8%`). This is a repository source-asset storage reduction rather than a demonstrated runtime Lighthouse improvement (`LazyProjectsSection` already deferred all cover images). Added opt-in `"analyze": "next experimental-analyze"` to `package.json` (Turbopack-native; `@next/bundle-analyzer` requires Webpack). On `fcf49e3` + uncommitted `P3-01`: 5 mobile Lighthouse runs `[52, 75, 70, 74, 80]` (Median **74**, `FCP 1.12 s`, `LCP 3.29 s`, `TBT 765 ms`, `CLS 0`, `SI 2.28 s`), 3 desktop runs `[98, 98, 99]` (Median **98**, `FCP 0.38 s`, `LCP 0.82 s`, `TBT 95 ms`, `CLS 0.0053`, `SI 0.92 s`); `676.3 KB` raw (`170.3 KB` transfer) initial JS; `Render Delay = 2,804.6 ms` on mobile LCP stems from main-thread hydration (`react-dom` + app) and style/layout rather than font blocking (`next/font/google` `woff2` preloaded by `262 ms`).

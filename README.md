@@ -32,7 +32,7 @@ Portfolio/                        # Git & Next.js application root (origin/main)
 ├── docs/                         # Canonical project documentation
 ├── public/
 │   ├── data/                     # personal.json, projects.json (source of truth)
-│   ├── images/projects/          # 10 project cover PNGs
+│   ├── images/projects/          # 10 project cover WebPs
 │   ├── og-image.png              # Social preview image (1200x630)
 │   └── resume.pdf                # Downloadable resume
 ├── src/

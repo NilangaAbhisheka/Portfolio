@@ -1,12 +1,25 @@
 # Mobile QA & Lighthouse Report
 
-**Production build:** `npm run build` + `npx next start -p 3000` (`88f9f58` + `P2-03`)
+**Production build:** `npm run build` + `npx next start -p 3000` (`fcf49e3` with uncommitted `P3-01` changes applied)
 **Audit configuration:** Lighthouse `12.8.2`, Chrome `136.0.0.0`, default mobile (`412×823`, `4x` CPU slowdown, `150 ms` RTT, `1,638.4 kbps`)
-**Last updated:** December 11, 2026
+**Last updated:** December 12, 2026
 
 > Full metrics, desktop runs, image analysis, and diagnostics are in [PERFORMANCE_AUDIT.md](PERFORMANCE_AUDIT.md).
 
-## Mobile Lighthouse scores (5 independent runs, Post-`P2-03`)
+## Latest Mobile Lighthouse Baseline (5 independent runs, `fcf49e3` + `P3-01`)
+
+| Run | Performance | Accessibility | Best Practices | SEO |
+| :--- | :---: | :---: | :---: | :---: |
+| Run 1 | 52 | 100 | 100 | 100 |
+| Run 2 | 75 | 100 | 100 | 100 |
+| Run 3 | 70 | 100 | 100 | 100 |
+| Run 4 | 74 | 100 | 100 | 100 |
+| Run 5 | 80 | 100 | 100 | 100 |
+| **Median** | **74** | **100** | **100** | **100** |
+
+**Median metrics (`fcf49e3` + `P3-01`):** FCP `1.12 s` · LCP `3.29 s` (Hero `<p>`) · TBT `765 ms` · CLS `0` · Speed Index `2.28 s` · TTFB `14 ms` · INP `N/A (lab)`.
+
+### Historical `P2-03` Mobile Lighthouse Scores (5 independent runs, `88f9f58` + `P2-03`, Dec 11, 2026)
 
 | Run | Performance | Accessibility | Best Practices | SEO |
 | :--- | :---: | :---: | :---: | :---: |
@@ -23,8 +36,8 @@
 
 ## Key Mobile Findings
 
-1. **Images are well-optimized:** All 10 cover PNGs exist in `public/images/projects/`, are deferred by `LazyProjectsSection` (`0` initial image requests), and serve as `23.2–37.0 KB` `image/avif` via `/_next/image`.
-2. **Initial JS & `TBT` (`1,620 ms -> 640 ms` in `P2-03`):** Eager sections (`HeroSection`, `ArchitectureSection`, `TimelineSection`, `ContactSection`) now use CSS animations + `useRevealOnScroll` (`src/hooks/useRevealOnScroll.ts`), removing `framer-motion` from the initial payload (`798.9 KB -> 675.6 KB` raw), while `SnapshotSection` (`rootMargin: '0px', threshold: 0.01`) defers `TechGalaxy` until scroll/anchor.
+1. **Source image storage optimized (`P3-01`, repository-only savings):** All 10 project covers were converted from `18.04 MiB` PNGs to `1.89 MiB` WebPs (`public/images/projects/*.webp`) and `public/og-image.png` was resized from `1731×909` (`1.23 MiB`) to `1200×630` (`261.3 KB`), cutting total raster image storage from `19.26 MiB` to `2.15 MiB` (`-88.8%`). This is a source-asset storage optimization rather than a runtime Lighthouse improvement: `LazyProjectsSection` already deferred project image requests (`0` initial image requests), and `/_next/image` continues serving AVIFs (`53.6 KB` at `w=1080`) on scroll.
+2. **Initial JS & `TBT` (`1,620 ms -> 640–765 ms`):** Eager sections (`HeroSection`, `ArchitectureSection`, `TimelineSection`, `ContactSection`) use CSS animations + `useRevealOnScroll` (`src/hooks/useRevealOnScroll.ts`), keeping `framer-motion` (`121.5 KB` raw) and `react-force-graph-2d` (`186.5 KB` raw) deferred (`676.3 KB` raw / `170.3 KB` transfer initial JS on `fcf49e3` + `P3-01`; 5-run mobile median `74/100/100/100`, `FCP 1.12 s`, `LCP 3.29 s`, `TBT 765 ms`, `CLS 0`).
 3. **Accessibility (`95` -> `100` in `P1-06`):** `View Projects` CTA in `HeroSection.tsx` was updated from `bg-[#3b82f6]` (`3.68:1`) to `bg-[#2563eb]` (`5.17:1`) / `hover:bg-[#1d4ed8]` (`6.70:1`). Re-running 3 mobile + 3 desktop Lighthouse Accessibility audits confirmed **100** across all 6 runs (`color-contrast: 1`).
 
 ## Mobile UX & Accessibility Fixes (Verified in Code)
