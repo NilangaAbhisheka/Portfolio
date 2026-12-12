@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { projects } from '@/data/projects';
+import { categoryColors, projects } from '@/data/projects';
 import { personal } from '@/data/personal';
 import { skillCategories } from '@/data/skills';
 import { CORE_STACK, techGraph } from '@/data/techGraph';
@@ -21,6 +21,9 @@ describe('Portfolio data integrity', () => {
       expect(project.title, `missing title for ${project.slug}`).toBeTruthy();
       expect(project.description, `missing description for ${project.slug}`).toBeTruthy();
       expect(project.category.length, `empty category for ${project.slug}`).toBeGreaterThan(0);
+      for (const cat of project.category) {
+        expect(categoryColors[cat], `missing categoryColors entry for ${cat}`).toBeTruthy();
+      }
       expect(project.technologies.length, `empty technologies for ${project.slug}`).toBeGreaterThan(0);
       expect(project.highlights.length, `empty highlights for ${project.slug}`).toBeGreaterThan(0);
       expect(project.year, `invalid year for ${project.slug}`).toBeGreaterThanOrEqual(2020);

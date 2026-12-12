@@ -54,7 +54,6 @@ Verified from `package.json` and `package-lock.json`:
 - `src/sections/` — `HeroSection.tsx`, `SnapshotSection.tsx`, `LazyProjectsSection.tsx`, `ProjectsSection.tsx`, `ArchitectureSection.tsx`, `TimelineSection.tsx`, `ContactSection.tsx`
 - `src/components/shared/` — `Navbar.tsx`, `ProjectCard.tsx`, `ProjectModal.tsx`, `SkillCard.tsx`, `SkillCardGrid.tsx`
 - `src/components/tech/` — `TechGalaxy.tsx`, `TechGalaxyCanvas.tsx`, `TechGalaxyPanel.tsx`
-- `src/components/ui/` — `button.tsx` *(unused)*
 - `src/data/` — `personal.ts`, `projects.ts`, `skills.ts`, `techGraph.ts`
 - `src/hooks/` — `useGalaxyPerformance.ts`
 - `src/lib/` — `galaxyUtils.ts`, `skillCategoryMap.ts`, `utils.ts`
@@ -140,10 +139,9 @@ Defined in `src/app/globals.css`:
 
 ## 17. Known Bugs and Technical Debt
 
-1. **Orphaned primitive:** `src/components/ui/button.tsx` is not imported anywhere.
-2. **Duplicated constants:** `categoryColors` is duplicated in `ProjectCard.tsx` and `ProjectModal.tsx`.
+- None open in active source code.
 
-*(Resolved on Dec 11, 2026: P0 ESLint React 19 hook/immutability errors in `src/`, root `tsconfig.json`/`eslint.config.mjs` exclusions for `portfolio - ref/` and `.dist/`, `TimelineSection` integration (`P1-01`), lazy-section anchor navigation (`P2-07`), and `HeroSection`/`Navbar` wiring to `personal.json` (`P1-03`).)*
+*(Resolved: P0 ESLint React 19 hook/immutability errors in `src/`, root `tsconfig.json`/`eslint.config.mjs` exclusions for `portfolio - ref/` and `.dist/`, `TimelineSection` integration (`P1-01`), lazy-section anchor navigation (`P2-07`), `HeroSection`/`Navbar` wiring to `personal.json` (`P1-03`), and `categoryColors` consolidation + unused `src/components/ui/button.tsx` removal (`P2-05`).)*
 
 ## 18. Future Improvement Opportunities
 
