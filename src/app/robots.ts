@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: '/admin/',
     },
-    sitemap: 'https://nilanga.dev/sitemap.xml',
+    sitemap: 'https://nilangaabhisheka.vercel.app/sitemap.xml',
   };
 }

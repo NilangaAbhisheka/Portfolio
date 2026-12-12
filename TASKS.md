@@ -49,7 +49,7 @@
 
 | ID | Description | Priority | Impact / Reason | Relevant Files | Dependencies | Acceptance Criteria | Status |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
-| **P2-04** | Verify production domain (`https://nilanga.dev`) across metadata, `robots.ts`, and `sitemap.ts` | **P2** | Canonical URLs and sitemap currently point to `https://nilanga.dev` | `src/app/layout.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts` | Owner domain setup | Live domain matches `metadataBase`, `canonical`, `robots.ts`, and `sitemap.ts` | **Open** |
+| **P2-04** | Update canonical, `metadataBase`, `openGraph.url`, `robots.ts`, and `sitemap.ts` from `https://nilanga.dev` to live `https://nilangaabhisheka.vercel.app` | **P2** | `https://nilanga.dev` did not resolve, while live `https://nilangaabhisheka.vercel.app` served stale `nilanga.dev` canonical/sitemap tags | `src/app/layout.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts`, `docs/PROJECT_REPORT.md` | Owner deployment | Local build outputs `https://nilangaabhisheka.vercel.app` canonical, OG URL/image, `robots.txt`, and `sitemap.xml`; awaiting production deployment & post-deploy live check | **Open** |
 | **P3-02** | Update `"name": "portfolio-temp"` in `package.json` | **P3** | Leftover temporary scaffolding name | `package.json` | None | Package name reflects actual project | **Open** |
 
 ## 6. Code Quality & Maintainability (P2–P3)

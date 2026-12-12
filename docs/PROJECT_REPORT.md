@@ -109,9 +109,9 @@ Defined in `src/app/globals.css`:
 
 ## 12. SEO Implementation
 
-- `src/app/layout.tsx`: `metadataBase: new URL('https://nilanga.dev')`, canonical URL, 10 keywords, OpenGraph (`1200x630` `/og-image.png`), Twitter `summary_large_image`, and `robots: { index: true, follow: true }`.
-- `src/app/robots.ts`: Allows `/`, disallows `/admin/`, points to `https://nilanga.dev/sitemap.xml`.
-- `src/app/sitemap.ts`: Single root URL entry (`priority: 1`).
+- `src/app/layout.tsx`: `metadataBase: new URL('https://nilangaabhisheka.vercel.app')`, canonical URL (`https://nilangaabhisheka.vercel.app`), 10 keywords, OpenGraph (`url`, `1200×630` `/og-image.png`), Twitter `summary_large_image`, and `robots: { index: true, follow: true }`.
+- `src/app/robots.ts`: Allows `/`, disallows `/admin/`, points to `https://nilangaabhisheka.vercel.app/sitemap.xml`.
+- `src/app/sitemap.ts`: Single root URL entry (`https://nilangaabhisheka.vercel.app`, `priority: 1`). *(Note: until redeployed, the live `https://nilangaabhisheka.vercel.app` deployment still serves the prior `nilanga.dev` canonical/sitemap metadata.)*
 
 ## 13. Accessibility Considerations
 

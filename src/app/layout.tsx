@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://nilanga.dev'),
+  metadataBase: new URL('https://nilangaabhisheka.vercel.app'),
   title: {
     default: 'Nilanga Muthukumarana — Software Engineer',
     template: '%s | Nilanga Muthukumarana',
@@ -45,6 +45,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
+    url: 'https://nilangaabhisheka.vercel.app',
     title: 'Nilanga Muthukumarana — Software Engineer',
     description:
       'Full-Stack Developer and AI/ML Enthusiast building scalable systems and intelligent applications.',
@@ -75,7 +76,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: 'https://nilanga.dev',
+    canonical: 'https://nilangaabhisheka.vercel.app',
   },
 };
 
