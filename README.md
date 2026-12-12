@@ -77,7 +77,19 @@ npm run lint
 
 # Run TypeScript typecheck
 npx tsc --noEmit
+
+# Run unit & component tests (Vitest + Testing Library)
+npm test
+
+# Run browser smoke test against a running server (http://localhost:3000)
+npm run test:e2e
 ```
+
+### Testing & CI
+
+- **Unit & Component Tests (`npm test`):** Runs Vitest (`vitest.config.mts`) in `jsdom` covering JSON/asset integrity (`tests/unit/dataIntegrity.test.ts`), pure utilities (`tests/unit/galaxyUtils.test.ts`), and interactive components (`tests/components/{ProjectsSection,ArchitectureSection,Navbar}.test.tsx`).
+- **Browser Smoke Test (`npm run test:e2e`):** Runs `tests/e2e/smoke.mjs` via local Chrome/Chromium CDP against a running `next start -p 3000` server (set `CHROME_PATH` if Chrome is not in a standard location).
+- **CI (`.github/workflows/ci.yml`):** Runs `npm ci`, `npm run lint`, `npx tsc --noEmit`, `npm test`, and `npm run build` on pushes and pull requests to `main`.
 
 ### Environment Variables
 

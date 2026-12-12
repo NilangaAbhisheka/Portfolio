@@ -135,7 +135,7 @@ Defined in `src/app/globals.css`:
 ## 16. Current Limitations
 
 - No `/admin` UI or persistence backend (content edits require Git commits to `public/data/*.json`).
-- No automated unit, integration, or E2E test suite.
+- Automated Vitest + Testing Library unit/component tests (`npm test`, 15 tests) and a Chrome CDP browser smoke script (`npm run test:e2e`) are configured (`P2-06`), with GitHub Actions CI (`.github/workflows/ci.yml`) running lint, typecheck, `npm test`, and `npm run build` on `main`. `tests/e2e/smoke.mjs` requires a local Chrome/Chromium binary and is not run inside the default CI job.
 - `README.md`, `TASKS.md`, and `docs/MOBILE_QA.md` had drifted behind the codebase (addressed in this documentation refresh).
 
 ## 17. Known Bugs and Technical Debt
