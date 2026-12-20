@@ -93,7 +93,7 @@
 - **Mobile LCP Breakdown (`<p class="text-lg ...">`):** Simulated LCP increased from `2.4 s` (pre-`P2-03` median) to `3.2 s` (post-`P2-03` median), while median `elementRenderDelay` improved (`1,012 ms` → `867 ms`), resource load delay/duration remained N/A (text LCP), and the LCP element remained unchanged. The cause of the simulated LCP increase is inconclusive from the available Lighthouse JSON data.
 - **Chunk & Network Proof:** Initial `<script>` tags on `/` dropped from `10` (`798.9 KB` raw / `223.2 KB` transfer) to `8` (`675.6 KB` raw / `170.2 KB` transfer). Both `framer-motion` (`02597tofpuv0b.js`, `121.5 KB`) and `TechGalaxy` (`2j0l0wocx25o1.js`, `29.1 KB`) are absent at `scrollY = 0` and load only on scroll or anchor navigation (`SnapshotSection` `rootMargin: '0px'`, `threshold: 0.01`). Mobile `scriptEvaluation` dropped `3,586 ms -> 1,418 ms`.
 
-*(Note: Differences vs. `lighthouse-prod-mobile.json` reflect both `412×823` vs. `375px` configuration, Lighthouse `12.8.2` scoring, and newly added `TimelineSection` / `Navbar` scroll tracking / `ProjectModal` portal code.)*
+*(Note: Differences vs. `lighthouse-prod-mobile.json` reflect both `412×823` vs. `375px` configuration, Lighthouse `12.8.2` scoring, and newly added `TimelineSection` / `Navbar` scroll tracking / `ProjectModal` portal code. Raw `lighthouse-mobile.json` and `lighthouse-prod-mobile.json` files are ignored by `.gitignore` (`lighthouse*.json`) and are not currently present in the tracked repository; the metrics above are retained as historical audit records.)*
 
 ---
 

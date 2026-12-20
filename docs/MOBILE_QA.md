@@ -32,7 +32,7 @@
 
 **Median metrics (Post-`P2-03`):** FCP `1.1 s` · LCP `3.2 s` (Hero `<p>`) · TBT `640 ms` · CLS `0` · Speed Index `2.2 s` · TTFB `20 ms` · INP `N/A (lab)`.
 
-*(Historical baselines: `lighthouse-mobile.json` `41/91/96/100`; `lighthouse-prod-mobile.json` `78/100/96/100` at `375px`; `154976d`+`P1-02` `61/95/100/100`; `88f9f58` pre-`P2-03` `66/100/100/100`, `TBT 1,620 ms`.)*
+*(Historical baselines: `lighthouse-mobile.json` `41/91/96/100`; `lighthouse-prod-mobile.json` `78/100/96/100` at `375px` — raw JSON artifacts are ignored by `.gitignore` (`lighthouse*.json`) and not currently tracked, retained here as historical records; `154976d`+`P1-02` `61/95/100/100`; `88f9f58` pre-`P2-03` `66/100/100/100`, `TBT 1,620 ms`.)*
 
 ## Key Mobile Findings
 

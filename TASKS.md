@@ -1,8 +1,8 @@
 # Portfolio — Reconciled Task List & Roadmap
 
 **Repository:** `https://github.com/NilangaAbhisheka/Portfolio` (`origin/main`)  
-**Last Reconciled:** December 11, 2026  
-**Source Documents Reconciled:** `TASKS.md`, `portfolio-implementation-roadmap.md`, and `portfolio - ref/portfolio-websitea/task_list.md` *(marked historical for the `portfolio-websitea` prototype)*.
+**Last Reconciled:** December 20, 2026
+**Source Documents Reconciled:** `TASKS.md`, `docs/archive/portfolio-implementation-roadmap.md`, and `portfolio - ref/portfolio-websitea/task_list.md` *(marked historical for the `portfolio-websitea` prototype)*.
 
 ### Priority Scale
 - **P0 — Critical:** Blocks tooling, correctness, or production quality.
@@ -59,7 +59,7 @@
 | **P2-05** | Consolidate `categoryColors` (+ `DEFAULT_CATEGORY_COLOR`) into `src/data/projects.ts` and remove unused `src/components/ui/button.tsx` | **P2** | Eliminates duplicate `categoryColors` maps in `ProjectCard.tsx` and `ProjectModal.tsx` and removes dead `button.tsx` primitive | `src/data/projects.ts`, `src/components/shared/ProjectCard.tsx`, `src/components/shared/ProjectModal.tsx`, `tests/unit/dataIntegrity.test.ts` | None | Single shared `categoryColors` constant; `button.tsx` removed; `npm test`, lint, typecheck, and build pass | **Done** |
 | **P2-06** | Add Vitest + Testing Library unit/component test suite (15 tests across `dataIntegrity`, `galaxyUtils`/`skillCategoryMap`, `ProjectsSection`/`ProjectModal`, `ArchitectureSection`, `Navbar`), Chrome CDP browser smoke test (`tests/e2e/smoke.mjs`), and GitHub Actions CI (`.github/workflows/ci.yml`) | **P2** | Automated regression checks for JSON/asset integrity, pure utilities, interactive UI/accessibility, and CI build verification | `vitest.config.mts`, `tests/`, `.github/workflows/ci.yml`, `package.json` | P0-01, P0-02 | `npm test` (15/15), `npm run test:e2e`, ESLint, `tsc --noEmit`, `npm run build`, and CI workflow configured | **Done** |
 | **P2-07** | Fix initial anchor-scroll undershoot when lazy sections expand mid-scroll (Root cause: `SnapshotSection` & `LazyProjectsSection` expanded document height during smooth scroll; fixed via `portfolio:prepare-anchor` event + `ResizeObserver` re-scroll with `scrollend`/`wheel`/`touchstart` cleanup; browser-verified across `320×568`, `375×812`, `430×932`, `768×1024`, `1440×900` for `#skills`, `#projects`, `#architecture`, `#timeline`, `#contact`, direct hash load, `hashchange`, and wheel cancel) | **P2** | Clicking `#timeline` (or `#architecture`/`#contact`) from `y = 0` undershot on the first click because `LazyProjectsSection` (`min-h-[50vh]`) and `SnapshotSection` expanded document height as they mounted | `src/sections/LazyProjectsSection.tsx`, `src/sections/SnapshotSection.tsx`, `src/components/shared/Navbar.tsx` | None | First click from `y = 0` lands accurately on `#timeline`, `#architecture`, and `#contact` | **Done** |
-| **P3-03** | Archive or relocate root-level historical reports (`portfolio.txt`, `Portfolio Website Project Report.txt`, `portfolio-implementation-roadmap.md`, `lighthouse-*.json`) | **P3** | Keeps workspace root uncluttered | Workspace root, `docs/` | None | Historical files organized cleanly without breaking links | **Open** |
+| **P3-03** | Archive the three tracked root-level historical documents (`portfolio.txt`, `Portfolio Website Project Report.txt`, `portfolio-implementation-roadmap.md`) into `docs/archive/` with an index (`docs/archive/README.md`) | **P3** | Keeps workspace root uncluttered while preserving historical snapshots; raw `lighthouse-*.json` files remain gitignored (`lighthouse*.json`) and were not archived | `docs/archive/` | None | All three tracked files moved byte-for-byte into `docs/archive/`, index links verified, and references repaired (`lighthouse-*.json` not tracked/archived) | **Done** |
 
 ## 7. Completed Baseline (Verified in Source)
 
