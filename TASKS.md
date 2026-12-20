@@ -50,7 +50,7 @@
 | ID | Description | Priority | Impact / Reason | Relevant Files | Dependencies | Acceptance Criteria | Status |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
 | **P2-04** | Update canonical, `metadataBase`, `openGraph.url`, `robots.ts`, and `sitemap.ts` from `https://nilanga.dev` to live `https://nilangaabhisheka.vercel.app` | **P2** | `https://nilanga.dev` did not resolve, while live `https://nilangaabhisheka.vercel.app` served stale `nilanga.dev` canonical/sitemap tags | `src/app/layout.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts`, `docs/PROJECT_REPORT.md` | Owner deployment | Local build outputs `https://nilangaabhisheka.vercel.app` canonical, OG URL/image, `robots.txt`, and `sitemap.xml`; awaiting production deployment & post-deploy live check | **Open** |
-| **P3-02** | Update `"name": "portfolio-temp"` in `package.json` | **P3** | Leftover temporary scaffolding name | `package.json` | None | Package name reflects actual project | **Open** |
+| **P3-02** | Update `"name": "portfolio-temp"` in `package.json` and `package-lock.json` to `"nilanga-portfolio"` | **P3** | Leftover temporary scaffolding name | `package.json`, `package-lock.json` | None | `package.json` and `package-lock.json` declare `nilanga-portfolio`; lint, typecheck, tests, and build pass | **Done** |
 
 ## 6. Code Quality & Maintainability (P2–P3)
 
