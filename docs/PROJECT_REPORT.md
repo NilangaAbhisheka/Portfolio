@@ -88,7 +88,8 @@ Verified from `package.json` and `package-lock.json`:
 | SEO Metadata, `robots.txt`, `sitemap.xml`, OG Image | **Implemented & verified** | `src/app/layout.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts`, `public/og-image.png` |
 | Career Timeline (`05 / Career Timeline`) | **Implemented & verified** | `src/sections/TimelineSection.tsx`, `src/app/page.tsx`, `src/components/shared/Navbar.tsx` |
 | Hidden `/admin` Panel | **Planned, not implemented** | `docs/ADMIN_VERCEL.md`, `TASKS.md` |
-| Command Palette (`cmdk`), GitHub Widget, Light/Dark Toggle, Blog | **Planned, not implemented** | `TASKS.md` Phase 4 |
+| Command Palette (`Ctrl+K` / `Cmd+K`) | **Implemented & verified** | `src/components/shared/CommandPalette.tsx`, `src/lib/commandPalette.ts` |
+| GitHub Widget, Light/Dark Toggle, Blog | **Planned, not implemented** | `TASKS.md` Phase 4 |
 
 ## 9. Data Architecture
 

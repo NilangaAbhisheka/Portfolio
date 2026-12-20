@@ -154,6 +154,21 @@
   animation: nav-drawer-enter 0.2s ease-out both;
 }
 
+.cmd-palette-enter {
+  animation: cmd-palette-enter 0.16s ease-out both;
+}
+
+@keyframes cmd-palette-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 @keyframes nav-enter {
   from {
     opacity: 0;
@@ -293,6 +308,7 @@
   .cursor-blink,
   .nav-enter,
   .nav-drawer-enter,
+  .cmd-palette-enter,
   .galaxy-star,
   .animate-pulse {
     animation: none !important;

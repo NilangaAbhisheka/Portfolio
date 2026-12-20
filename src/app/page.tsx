@@ -1,4 +1,5 @@
 import Navbar from '@/components/shared/Navbar';
+import CommandPalette from '@/components/shared/CommandPalette';
 import HeroSection from '@/sections/HeroSection';
 import SnapshotSection from '@/sections/SnapshotSection';
 import LazyProjectsSection from '@/sections/LazyProjectsSection';
@@ -8,16 +9,19 @@ import ContactSection from '@/sections/ContactSection';
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-[#0a0a0a]">
-      <Navbar />
-      <HeroSection />
-      <div className="mc-grid-bg-soft">
-        <SnapshotSection />
-        <LazyProjectsSection />
-        <ArchitectureSection />
-        <TimelineSection />
-        <ContactSection />
-      </div>
-    </main>
+    <>
+      <main className="relative min-h-screen overflow-x-hidden bg-[#0a0a0a]">
+        <Navbar />
+        <HeroSection />
+        <div className="mc-grid-bg-soft">
+          <SnapshotSection />
+          <LazyProjectsSection />
+          <ArchitectureSection />
+          <TimelineSection />
+          <ContactSection />
+        </div>
+      </main>
+      <CommandPalette />
+    </>
   );
 }

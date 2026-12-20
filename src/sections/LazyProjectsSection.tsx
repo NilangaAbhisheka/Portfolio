@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
+import { PORTFOLIO_EVENTS } from '@/lib/commandPalette';
 
 const ProjectsSection = dynamic(() => import('@/sections/ProjectsSection'), {
   loading: () => (
@@ -21,6 +22,11 @@ const ProjectsSection = dynamic(() => import('@/sections/ProjectsSection'), {
 export default function LazyProjectsSection() {
   const sentinelRef = useRef<HTMLDivElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
+  const [pendingProjectSlug, setPendingProjectSlug] = useState<string | null>(null);
+
+  const handlePendingProjectHandled = useCallback(() => {
+    setPendingProjectSlug(null);
+  }, []);
 
   useEffect(() => {
     const el = sentinelRef.current;
@@ -50,17 +56,33 @@ export default function LazyProjectsSection() {
         observer.disconnect();
       }
     };
-    window.addEventListener('portfolio:prepare-anchor', onPrepareAnchor);
+
+    const onOpenProject = (e: Event) => {
+      const slug = (e as CustomEvent<{ slug?: string }>).detail?.slug;
+      if (!slug) return;
+      setPendingProjectSlug(slug);
+      setShouldLoad(true);
+      observer.disconnect();
+    };
+
+    window.addEventListener(PORTFOLIO_EVENTS.prepareAnchor, onPrepareAnchor);
+    window.addEventListener(PORTFOLIO_EVENTS.openProject, onOpenProject);
 
     return () => {
       observer.disconnect();
-      window.removeEventListener('portfolio:prepare-anchor', onPrepareAnchor);
+      window.removeEventListener(PORTFOLIO_EVENTS.prepareAnchor, onPrepareAnchor);
+      window.removeEventListener(PORTFOLIO_EVENTS.openProject, onOpenProject);
     };
   }, []);
 
   return (
     <div ref={sentinelRef}>
-      {shouldLoad ? <ProjectsSection /> : (
+      {shouldLoad ? (
+        <ProjectsSection
+          pendingProjectSlug={pendingProjectSlug}
+          onPendingProjectHandled={handlePendingProjectHandled}
+        />
+      ) : (
         <section id="projects" className="py-24 min-h-[50vh]" aria-hidden />
       )}
     </div>

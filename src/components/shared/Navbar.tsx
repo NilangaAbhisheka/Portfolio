@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { Menu, X, Terminal } from 'lucide-react';
+import { Menu, X, Terminal, Search } from 'lucide-react';
 import { personal } from '@/data/personal';
+import { PORTFOLIO_EVENTS } from '@/lib/commandPalette';
 
 const navItems = [
   { label: 'Projects', href: '#projects' },
@@ -20,7 +21,11 @@ export default function Navbar() {
 
   const navigateToHash = useCallback((href: string) => {
     cleanupNavScrollRef.current?.();
-    window.dispatchEvent(new CustomEvent('portfolio:prepare-anchor', { detail: { href } }));
+    if (href === '#hero') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    window.dispatchEvent(new CustomEvent(PORTFOLIO_EVENTS.prepareAnchor, { detail: { href } }));
 
     const initialTarget = document.querySelector(href);
     if (!initialTarget) return;
@@ -88,6 +93,24 @@ export default function Navbar() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, [navigateToHash]);
+
+  useEffect(() => {
+    const onNavigateAnchor = (e: Event) => {
+      const href = (e as CustomEvent<{ href?: string }>).detail?.href;
+      if (!href) return;
+      if (href === '#hero' || navItems.some((item) => item.href === href)) {
+        setMobileOpen(false);
+        navigateToHash(href);
+      }
+    };
+    window.addEventListener(PORTFOLIO_EVENTS.navigateAnchor, onNavigateAnchor);
+    return () => window.removeEventListener(PORTFOLIO_EVENTS.navigateAnchor, onNavigateAnchor);
+  }, [navigateToHash]);
+
+  const openCommandPalette = useCallback(() => {
+    setMobileOpen(false);
+    window.dispatchEvent(new CustomEvent(PORTFOLIO_EVENTS.openCommandPalette));
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -176,25 +199,45 @@ export default function Navbar() {
                   </a>
                 );
               })}
+              <button
+                type="button"
+                onClick={openCommandPalette}
+                aria-label="Open command palette"
+                className="ml-2 inline-flex items-center gap-2 rounded-md border border-[#262626] bg-[#111111]/80 px-2.5 py-1.5 text-xs text-[#a1a1aa] hover:border-[#3b82f6]/50 hover:text-white transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]"
+              >
+                <Search aria-hidden="true" className="w-3.5 h-3.5" />
+                <span className="font-mono text-[10px]">Ctrl K</span>
+              </button>
               <a
                 href={personal.links.resume}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ml-2 px-3 py-1.5 text-sm font-medium text-[#3b82f6] border border-[#3b82f6]/40 rounded-md hover:bg-[#3b82f6]/10 hover:border-[#3b82f6] transition-all duration-150"
+                className="ml-1 px-3 py-1.5 text-sm font-medium text-[#3b82f6] border border-[#3b82f6]/40 rounded-md hover:bg-[#3b82f6]/10 hover:border-[#3b82f6] transition-all duration-150"
               >
                 Resume
               </a>
             </nav>
 
-            {/* Mobile menu button */}
-            <button
-              onClick={() => setMobileOpen((v) => !v)}
-              className="md:hidden flex h-11 w-11 items-center justify-center rounded-lg text-[#a1a1aa] hover:bg-white/5 hover:text-white transition-colors"
-              aria-label="Toggle menu"
-              aria-expanded={mobileOpen}
-            >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
+            {/* Mobile actions */}
+            <div className="flex items-center gap-1 md:hidden">
+              <button
+                type="button"
+                onClick={openCommandPalette}
+                className="flex h-11 w-11 items-center justify-center rounded-lg text-[#a1a1aa] hover:bg-white/5 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]"
+                aria-label="Open command palette"
+              >
+                <Search className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setMobileOpen((v) => !v)}
+                className="flex h-11 w-11 items-center justify-center rounded-lg text-[#a1a1aa] hover:bg-white/5 hover:text-white transition-colors"
+                aria-label="Toggle menu"
+                aria-expanded={mobileOpen}
+              >
+                {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
+            </div>
           </div>
         </div>
       </header>

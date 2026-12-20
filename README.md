@@ -10,6 +10,7 @@ A **Mission Control Dashboard** developer portfolio built with Next.js 16 (App R
 - **Architecture Showcase** (`src/sections/ArchitectureSection.tsx`): Expandable cards pairing ASCII system diagrams with design rationale and tech stacks.
 - **Career Timeline** (`src/sections/TimelineSection.tsx`): Vertical 2022–2026 milestone timeline (`#timeline`) with `prefers-reduced-motion` support.
 - **Contact & Footer** (`src/sections/ContactSection.tsx`): Direct links to GitHub, LinkedIn, Email, and `/resume.pdf`.
+- **Command Palette** (`src/components/shared/CommandPalette.tsx`, `src/lib/commandPalette.ts`): Zero-dependency `Ctrl+K` / `Cmd+K` keyboard dialog (plus desktop/mobile header triggers) for searching and jumping to sections, opening any project's detail modal (handling lazy mounting), and accessing résumé/GitHub/LinkedIn links from `personal.json`.
 - **SEO & Crawling** (`src/app/layout.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts`): OpenGraph/Twitter metadata, `og-image.png`, `robots.txt` (disallowing `/admin/`), and `sitemap.xml`.
 
 ## Tech Stack
@@ -40,7 +41,7 @@ Portfolio/                        # Git & Next.js application root (origin/main)
 ├── src/
 │   ├── app/                      # layout.tsx, page.tsx, globals.css, robots.ts, sitemap.ts
 │   ├── components/
-│   │   ├── shared/               # Navbar, ProjectCard, ProjectModal, SkillCard, SkillCardGrid
+│   │   ├── shared/               # Navbar, CommandPalette, ProjectCard, ProjectModal, SkillCard, SkillCardGrid
 │   │   └── tech/                 # TechGalaxy, TechGalaxyCanvas, TechGalaxyPanel
 │   ├── data/                     # personal.ts, projects.ts, skills.ts, techGraph.ts
 │   ├── hooks/                    # useGalaxyPerformance.ts, useRevealOnScroll.ts

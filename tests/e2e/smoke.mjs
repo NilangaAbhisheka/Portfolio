@@ -260,6 +260,122 @@ async function main() {
     );
     assert(modalClosed, 'ProjectModal did not close on Escape');
 
+    // Open CommandPalette with Ctrl+K and close with Escape
+    await client.send('Input.dispatchKeyEvent', {
+      type: 'keyDown',
+      key: 'k',
+      code: 'KeyK',
+      modifiers: 2,
+      windowsVirtualKeyCode: 75,
+    });
+    const paletteOpened = await waitForCondition(
+      client,
+      `Boolean(document.querySelector('[role="dialog"] [role="combobox"]'))`,
+    );
+    assert(paletteOpened, 'CommandPalette did not open with Ctrl+K');
+
+    await client.send('Input.dispatchKeyEvent', {
+      type: 'keyDown',
+      key: 'Escape',
+      code: 'Escape',
+      windowsVirtualKeyCode: 27,
+    });
+    const paletteClosed = await waitForCondition(
+      client,
+      `!document.querySelector('[role="dialog"]')`,
+    );
+    assert(paletteClosed, 'CommandPalette did not close on Escape');
+
+    // Open a project modal via CommandPalette search + Enter
+    await client.send('Runtime.evaluate', {
+      returnByValue: true,
+      expression: `document.querySelector('header button[aria-label="Open command palette"]')?.click()`,
+    });
+    await waitForCondition(
+      client,
+      `document.activeElement === document.querySelector('[role="dialog"] [role="combobox"]')`,
+    );
+    await client.send('Input.insertText', { text: 'CravesDT' });
+    await sleep(150);
+    await client.send('Input.dispatchKeyEvent', {
+      type: 'keyDown',
+      key: 'Enter',
+      code: 'Enter',
+      windowsVirtualKeyCode: 13,
+    });
+    const paletteProjectModal = await waitForCondition(
+      client,
+      `Boolean(document.querySelector('[role="dialog"] h2') && document.querySelector('[role="dialog"] h2').textContent.includes('CravesDT'))`,
+    );
+    assert(paletteProjectModal, 'CommandPalette did not open CravesDT ProjectModal');
+    await client.send('Input.dispatchKeyEvent', {
+      type: 'keyDown',
+      key: 'Escape',
+      code: 'Escape',
+      windowsVirtualKeyCode: 27,
+    });
+    await waitForCondition(client, `!document.querySelector('[role="dialog"]')`);
+
+    // Check mobile viewport trigger & horizontal overflow
+    for (const vp of [
+      { width: 768, height: 1024, mobile: false },
+      { width: 430, height: 932, mobile: true },
+      { width: 375, height: 812, mobile: true },
+      { width: 320, height: 568, mobile: true },
+    ]) {
+      await client.send('Emulation.setDeviceMetricsOverride', {
+        width: vp.width,
+        height: vp.height,
+        deviceScaleFactor: 1,
+        mobile: vp.mobile,
+      });
+      await sleep(150);
+      const overflow = await client.send('Runtime.evaluate', {
+        returnByValue: true,
+        expression: `document.documentElement.scrollWidth > window.innerWidth`,
+      });
+      assert(!overflow.result.value, `Horizontal overflow at ${vp.width}x${vp.height}`);
+    }
+
+    // Open & close CommandPalette on mobile 375x812 via header search button
+    await client.send('Emulation.setDeviceMetricsOverride', {
+      width: 375,
+      height: 812,
+      deviceScaleFactor: 1,
+      mobile: true,
+    });
+    await client.send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+    });
+    await sleep(150);
+    await client.send('Runtime.evaluate', {
+      returnByValue: true,
+      expression: `(() => {
+        const buttons = Array.from(document.querySelectorAll('header button[aria-label="Open command palette"]'));
+        const visible = buttons.find((b) => b.offsetParent !== null);
+        visible?.click();
+        return Boolean(visible);
+      })()`,
+    });
+    const mobilePaletteOpened = await waitForCondition(
+      client,
+      `Boolean(document.querySelector('[role="dialog"] [role="combobox"]'))`,
+    );
+    assert(mobilePaletteOpened, 'Mobile CommandPalette trigger did not open palette');
+    const reducedAnim = await client.send('Runtime.evaluate', {
+      returnByValue: true,
+      expression: `getComputedStyle(document.querySelector('.cmd-palette-enter')).animationName`,
+    });
+    assert(
+      reducedAnim.result.value === 'none',
+      `Expected reduced-motion animationName=none, got ${reducedAnim.result.value}`,
+    );
+    await client.send('Runtime.evaluate', {
+      returnByValue: true,
+      expression: `document.querySelector('[role="dialog"] button[aria-label="Close command palette"]')?.click()`,
+    });
+    await waitForCondition(client, `!document.querySelector('[role="dialog"]')`);
+
     // Verify contact and resume links exist
     const contactOk = await client.send('Runtime.evaluate', {
       returnByValue: true,

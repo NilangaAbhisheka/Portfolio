@@ -25,11 +25,28 @@ const INITIAL_ROWS = 3;
 const ROWS_INCREMENT = 3;
 const INITIAL_VISIBLE = INITIAL_ROWS * COLS;
 
-export default function ProjectsSection() {
+interface ProjectsSectionProps {
+  pendingProjectSlug?: string | null;
+  onPendingProjectHandled?: () => void;
+}
+
+export default function ProjectsSection({
+  pendingProjectSlug = null,
+  onPendingProjectHandled,
+}: ProjectsSectionProps = {}) {
   const [activeFilter, setActiveFilter] = useState<ProjectCategory | 'All'>('All');
   const [search, setSearch] = useState('');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
+
+  const pendingProject = useMemo(
+    () =>
+      pendingProjectSlug
+        ? projects.find((p) => p.slug === pendingProjectSlug) ?? null
+        : null,
+    [pendingProjectSlug],
+  );
+  const activeProject = selectedProject ?? pendingProject;
 
   const filtered = useMemo(() => {
     const q = search.toLowerCase().trim();
@@ -173,8 +190,11 @@ export default function ProjectsSection() {
       </div>
 
       <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
+        project={activeProject}
+        onClose={() => {
+          setSelectedProject(null);
+          onPendingProjectHandled?.();
+        }}
       />
     </section>
   );
