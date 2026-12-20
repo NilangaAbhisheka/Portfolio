@@ -20,11 +20,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - **Sections:** `src/sections/` (`HeroSection.tsx`, `SnapshotSection.tsx`, `LazyProjectsSection.tsx`, `ProjectsSection.tsx`, `ArchitectureSection.tsx`, `TimelineSection.tsx`, `ContactSection.tsx`)
 - **Shared Components:** `src/components/shared/` (`Navbar.tsx`, `ProjectCard.tsx`, `ProjectModal.tsx`, `SkillCard.tsx`, `SkillCardGrid.tsx`)
 - **Tech Galaxy:** `src/components/tech/` (`TechGalaxy.tsx`, `TechGalaxyCanvas.tsx`, `TechGalaxyPanel.tsx`)
-- **UI Primitives:** `src/components/ui/` (`button.tsx`)
 - **Data & Types:** `public/data/projects.json`, `public/data/personal.json`, `src/data/{projects,personal,skills,techGraph}.ts`, `src/types/index.ts`
-- **Hooks & Utils:** `src/hooks/useGalaxyPerformance.ts`, `src/lib/{galaxyUtils,skillCategoryMap,utils}.ts`
+- **Hooks & Utils:** `src/hooks/{useGalaxyPerformance,useRevealOnScroll}.ts`, `src/lib/{galaxyUtils,skillCategoryMap,utils}.ts`
+- **Tests & CI:** `tests/` (`setup.ts`, `unit/`, `components/`, `e2e/smoke.mjs`), `vitest.config.mts`, `.github/workflows/ci.yml`
 - **Static Assets:** `public/images/projects/*.webp` (10 images), `public/og-image.png`, `public/resume.pdf`
-- **Documentation:** `README.md`, `TASKS.md`, `docs/{PROJECT_REPORT,INFORMATION,UI_UX_RECOMMENDATIONS,MOBILE_QA,ADMIN_VERCEL}.md`
+- **Documentation:** `README.md`, `TASKS.md`, `docs/{PROJECT_REPORT,INFORMATION,UI_UX_RECOMMENDATIONS,MOBILE_QA,PERFORMANCE_AUDIT,ADMIN_VERCEL}.md`, `docs/archive/`
 
 ## 3. Development Workflow
 
@@ -51,13 +51,13 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - **Never** add fake real-time system monitors or simulated activity feeds.
 - Keep interactions purposeful (search, filtering, modal details, graph exploration), not decorative.
 - Ensure all external links, GitHub URLs, and `/resume.pdf` resolve cleanly.
-- Respect `prefers-reduced-motion` (as implemented in `useGalaxyPerformance.ts`).
+- Respect `prefers-reduced-motion` (as implemented in `useGalaxyPerformance.ts`, `useRevealOnScroll.ts`, `HeroSection.tsx`, and `src/app/globals.css`).
 - Maintain keyboard accessibility (`Escape` to close modals, proper `aria-label`s, focus management, 44px mobile touch targets).
 
 ## 6. Quality & Testing Requirements
 
-- Run `npm run lint` (or `npx eslint src`) and `npx tsc --noEmit` (`portfolio - ref/` and `.dist/` are excluded in `eslint.config.mjs` and `tsconfig.json`).
-- Run `npm run build` after code changes that affect bundling, routing, or types.
+- Run `npm run lint` (or `npx eslint src`), `npx tsc --noEmit`, and `npm test` (`portfolio - ref/` and `.dist/` are excluded in `eslint.config.mjs` and `tsconfig.json`).
+- Run `npm run build` after code changes that affect bundling, routing, or types (and `npm run test:e2e` against a running `next start -p 3000` server when browser smoke verification is needed).
 - For UI changes, verify both mobile (`375px`) and desktop layouts and check that `public/images/projects/*.webp` and `public/data/*.json` references remain valid.
 - **Never** claim a check passed if it was not run; report actual command output and errors.
 

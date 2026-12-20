@@ -23,13 +23,15 @@ Verified from `package.json`:
 | **Animations** | Framer Motion `^12.40.0` |
 | **Visualization** | `react-force-graph-2d` `^1.29.1` |
 | **Icons** | `lucide-react` `^1.17.0`, `react-icons` `^5.6.0` |
+| **Testing & CI** | Vitest `^4.1.12`, Testing Library (`react`, `user-event`, `jest-dom`), `jsdom` `^25.0.1`, Chrome CDP smoke script, GitHub Actions CI |
 | **Linting** | ESLint `^9`, `eslint-config-next` `16.2.9` |
 
 ## Project Structure
 
 ```text
 Portfolio/                        # Git & Next.js application root (origin/main)
-├── docs/                         # Canonical project documentation
+├── .github/workflows/            # ci.yml (lint, typecheck, test, build)
+├── docs/                         # Canonical project documentation & archive/
 ├── public/
 │   ├── data/                     # personal.json, projects.json (source of truth)
 │   ├── images/projects/          # 10 project cover WebPs
@@ -39,13 +41,14 @@ Portfolio/                        # Git & Next.js application root (origin/main)
 │   ├── app/                      # layout.tsx, page.tsx, globals.css, robots.ts, sitemap.ts
 │   ├── components/
 │   │   ├── shared/               # Navbar, ProjectCard, ProjectModal, SkillCard, SkillCardGrid
-│   │   ├── tech/                 # TechGalaxy, TechGalaxyCanvas, TechGalaxyPanel
-│   │   └── ui/                   # button.tsx (shadcn/base-ui)
+│   │   └── tech/                 # TechGalaxy, TechGalaxyCanvas, TechGalaxyPanel
 │   ├── data/                     # personal.ts, projects.ts, skills.ts, techGraph.ts
-│   ├── hooks/                    # useGalaxyPerformance.ts
+│   ├── hooks/                    # useGalaxyPerformance.ts, useRevealOnScroll.ts
 │   ├── lib/                      # galaxyUtils.ts, skillCategoryMap.ts, utils.ts
 │   ├── sections/                 # HeroSection, SnapshotSection, LazyProjectsSection, ProjectsSection, ArchitectureSection, TimelineSection, ContactSection
 │   └── types/                    # index.ts
+├── tests/                        # unit/, components/, e2e/smoke.mjs, setup.ts
+├── vitest.config.mts             # Vitest configuration
 ├── AGENTS.md                     # AI coding agent instructions
 ├── TASKS.md                      # Reconciled task list & roadmap
 └── portfolio - ref/              # Local-only (untracked) earlier prototype (`portfolio-websitea/`) & historical docs
@@ -81,8 +84,14 @@ npx tsc --noEmit
 # Run unit & component tests (Vitest + Testing Library)
 npm test
 
+# Run tests in watch mode
+npm run test:watch
+
 # Run browser smoke test against a running server (http://localhost:3000)
 npm run test:e2e
+
+# Analyze production bundle (Turbopack-native, opt-in)
+npm run analyze
 ```
 
 ### Testing & CI
@@ -108,5 +117,7 @@ Designed for deployment on **Vercel**:
 - [Tasks & Roadmap (`TASKS.md`)](TASKS.md) — Prioritized bugs, fixes, and feature roadmap
 - [UI/UX Recommendations](docs/UI_UX_RECOMMENDATIONS.md) — Evaluated UX recommendations for the current site
 - [Mobile QA & Lighthouse](docs/MOBILE_QA.md) — Mobile audit baseline and performance notes
+- [Performance Audit](docs/PERFORMANCE_AUDIT.md) — Detailed Lighthouse metrics, image audit, and diagnostics
+- [Historical Archive](docs/archive/README.md) — Archived early drafts and planning snapshots
 - [Admin Panel on Vercel](docs/ADMIN_VERCEL.md) — Future admin persistence options
 - [Agent Instructions (`AGENTS.md`)](AGENTS.md) — Rules for AI coding sessions

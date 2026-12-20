@@ -3,7 +3,7 @@
 **Repository:** `https://github.com/NilangaAbhisheka/Portfolio` (`origin/main`)  
 **Application Root:** Workspace root (`/`)  
 **Owner:** Nilanga Abhisheka Muthukumarana  
-**Last Verified Against Source:** December 11, 2026
+**Last Verified Against Source:** December 20, 2026
 
 > **Scope Note:** This report documents the **active portfolio** at the repository root (`src/`, `public/`, `docs/`). An earlier, untracked prototype (`portfolio - ref/portfolio-websitea/`) also exists locally and is documented separately as historical reference in `portfolio - ref/comprehensive_project_report.md`.
 
@@ -35,17 +35,18 @@ Verified from `package.json` and `package-lock.json`:
 | **Framework** | `next` `16.2.9`, `react` `19.2.4`, `react-dom` `19.2.4` | App Router, static/client rendering, `next/image`, `next/font/google`, `next/dynamic` |
 | **Language** | `typescript` `^5` | Strict mode (`tsconfig.json`), `@/*` path alias to `./src/*` |
 | **Styling** | `tailwindcss` `^4`, `@tailwindcss/postcss` `^4`, `tw-animate-css` `^1.4.0` | CSS-first Tailwind v4 (`src/app/globals.css`) with `@theme inline` tokens |
-| **UI Primitives** | `@base-ui/react` `^1.5.0`, `class-variance-authority` `^0.7.1`, `clsx` `^2.1.1`, `tailwind-merge` `^3.6.0` (plus `shadcn` `^4.11.0` in `devDependencies` for CLI + `@import "shadcn/tailwind.css"`) | `src/components/ui/button.tsx`, `src/app/globals.css` |
-| **Animation** | `framer-motion` `^12.40.0` | Section reveals, modal transitions, project filter `AnimatePresence`, Hero dashboard |
+| **UI Primitives** | `@base-ui/react` `^1.5.0`, `class-variance-authority` `^0.7.1`, `clsx` `^2.1.1`, `tailwind-merge` `^3.6.0` (plus `shadcn` `^4.11.0` in `devDependencies` for CLI + `@import "shadcn/tailwind.css"`) | `src/app/globals.css` (`@import "shadcn/tailwind.css"`); `src/components/ui/button.tsx` was removed in `P2-05` |
+| **Animation** | `framer-motion` `^12.40.0` (deferred chunks only) | Deferred `ProjectsSection.tsx` filter/pagination `AnimatePresence`, `ProjectModal.tsx`, and `TechGalaxy` UI transitions; eager sections use CSS + `useRevealOnScroll.ts` |
 | **Visualization** | `react-force-graph-2d` `^1.29.1` | Interactive 2D force-directed Skills Galaxy (`TechGalaxyCanvas.tsx`) |
 | **Icons** | `lucide-react` `^1.17.0`, `react-icons` `^5.6.0` | UI icons (`lucide-react`) and brand icons (`FaGithub`, `FaLinkedin`) |
+| **Testing** | `vitest` `^4.1.12`, `@testing-library/react` `^16.3.3`, `@testing-library/user-event` `^14.6.15`, `@testing-library/jest-dom` `^6.9.1`, `jsdom` `^25.0.1` | Unit/component tests (`tests/unit/`, `tests/components/`) + Chrome CDP smoke test (`tests/e2e/smoke.mjs`) |
 | **Linting** | `eslint` `^9`, `eslint-config-next` `16.2.9` | Core Web Vitals + TypeScript ESLint rules |
 
 ## 5. Architecture
 
 - **Entry & Layout:** `src/app/layout.tsx` configures `Inter` (`--font-sans`), `Geist_Mono` (`--font-geist-mono`), dark mode class, `Viewport`, and full SEO/OpenGraph/Twitter metadata (`metadataBase: https://nilangaabhisheka.vercel.app`).
-- **Page Composition (`src/app/page.tsx`):** Server component composing `<Navbar />`, `<HeroSection />`, and a `.mc-grid-bg-soft` wrapper containing `<SnapshotSection />`, `<LazyProjectsSection />`, `<ArchitectureSection />`, and `<ContactSection />`.
-- **Lazy Loading Strategy:** Both `SnapshotSection` (400px `rootMargin`) and `LazyProjectsSection` (320px `rootMargin`) use `IntersectionObserver` + `next/dynamic` so `react-force-graph-2d` and `ProjectsSection` are deferred until the user approaches them.
+- **Page Composition (`src/app/page.tsx`):** Server component composing `<Navbar />`, `<HeroSection />`, and a `.mc-grid-bg-soft` wrapper containing `<SnapshotSection />`, `<LazyProjectsSection />`, `<ArchitectureSection />`, `<TimelineSection />`, and `<ContactSection />`.
+- **Lazy Loading Strategy:** Both `SnapshotSection` (`rootMargin: '0px'`, `threshold: 0.01`) and `LazyProjectsSection` (`rootMargin: '320px 0px'`, `threshold: 0`) use `IntersectionObserver` + `next/dynamic` so `react-force-graph-2d` and `ProjectsSection` are deferred until the user approaches them (or clicks a navigation anchor, which dispatches `portfolio:prepare-anchor`).
 - **Data Flow:** JSON files in `public/data/` are imported via TypeScript modules (`src/data/projects.ts`, `src/data/personal.ts`) and merged with `src/data/skills.ts` and `src/data/techGraph.ts` inside `src/lib/galaxyUtils.ts` (`enrichNode`, `buildGalaxyGraph`).
 
 ## 6. Folder Structure
@@ -55,21 +56,23 @@ Verified from `package.json` and `package-lock.json`:
 - `src/components/shared/` — `Navbar.tsx`, `ProjectCard.tsx`, `ProjectModal.tsx`, `SkillCard.tsx`, `SkillCardGrid.tsx`
 - `src/components/tech/` — `TechGalaxy.tsx`, `TechGalaxyCanvas.tsx`, `TechGalaxyPanel.tsx`
 - `src/data/` — `personal.ts`, `projects.ts`, `skills.ts`, `techGraph.ts`
-- `src/hooks/` — `useGalaxyPerformance.ts`
+- `src/hooks/` — `useGalaxyPerformance.ts`, `useRevealOnScroll.ts`
 - `src/lib/` — `galaxyUtils.ts`, `skillCategoryMap.ts`, `utils.ts`
 - `src/types/` — `index.ts`
+- `tests/` — `setup.ts`, `unit/{dataIntegrity,galaxyUtils}.test.ts`, `components/{ArchitectureSection,Navbar,ProjectsSection}.test.tsx`, `e2e/smoke.mjs`
+- `.github/workflows/` — `ci.yml`
 - `public/` — `data/{personal,projects}.json`, `images/projects/*.webp` (10 files), `og-image.png` (`1200×630`), `resume.pdf`
-- `docs/` — `PROJECT_REPORT.md`, `INFORMATION.md`, `UI_UX_RECOMMENDATIONS.md`, `ADMIN_VERCEL.md`, `MOBILE_QA.md`
+- `docs/` — `PROJECT_REPORT.md`, `INFORMATION.md`, `UI_UX_RECOMMENDATIONS.md`, `ADMIN_VERCEL.md`, `MOBILE_QA.md`, `PERFORMANCE_AUDIT.md`, `archive/`
 
 ## 7. Component Responsibilities
 
-- **`Navbar.tsx`**: Fixed top navigation with scroll-blur, smooth-scroll anchor links (`Projects`, `Architecture`, `Tech Stack`, `Contact`), resume link, and CSS-animated mobile drawer.
-- **`HeroSection.tsx`**: Left column displays headline, role badge, tagline, and CTAs; right column renders the animated "System Status" dashboard (`CountUp`, `currentFocus`, availability, live local time).
+- **`Navbar.tsx`**: Fixed top navigation with scroll-blur, active-section tracking, smooth-scroll anchor links (`Projects`, `Architecture`, `Tech Stack`, `Timeline`, `Contact`) with `portfolio:prepare-anchor` / `ResizeObserver` correction (`P2-07`), resume link from `personal.json`, and CSS-animated mobile drawer.
+- **`HeroSection.tsx`**: Left column displays headline, role badge, tagline, and CTAs from `personal.json`; right column renders the CSS-animated "System Status" dashboard (`requestAnimationFrame` `CountUp`, `currentFocus`, availability, live local time).
 - **`SnapshotSection.tsx` → `TechGalaxy.tsx` → `TechGalaxyCanvas.tsx` / `TechGalaxyPanel.tsx`**: Renders the force-directed tech stack graph with search, category pills, hover tooltip, click-to-open detail drawer/sheet, and `SkillCardGrid.tsx` quick-reference cards below.
 - **`LazyProjectsSection.tsx` → `ProjectsSection.tsx` → `ProjectCard.tsx` / `ProjectModal.tsx`**: Searchable, filterable 3-column grid (9 initial visible, paginated in rows of 3) with a modal displaying full descriptions, ASCII architecture, highlights, challenges, lessons learned, and links.
 - **`ArchitectureSection.tsx`**: Displays 2 initial expandable cards (paginated by 2) pairing `<pre>` ASCII diagrams with project descriptions, top 3 highlights, and technology tags.
 - **`ContactSection.tsx`**: 4-card link grid (GitHub, LinkedIn, Email, Resume) and inline footer.
-- **`TimelineSection.tsx`**: Vertical 2022–2026 career timeline (`05 / Career Timeline`) rendered between `ArchitectureSection` and `ContactSection` in `src/app/page.tsx`, with `useReducedMotion` support.
+- **`TimelineSection.tsx`**: Vertical 2022–2026 career timeline (`05 / Career Timeline`) rendered between `ArchitectureSection` and `ContactSection` in `src/app/page.tsx`, using `useRevealOnScroll` + CSS `prefers-reduced-motion` support.
 
 ## 8. Feature Inventory
 
@@ -92,7 +95,7 @@ Verified from `package.json` and `package-lock.json`:
 - **`public/data/projects.json`**: Array of 10 `Project` objects (`cravesdt`, `spendwise`, `traceiq`, `warehouse-management`, `edumanager`, `storymancer`, `villageconnect`, `moviemind`, `motormart`, `eventgo`). 6 are marked `featured: true`. All 10 `coverImage` paths resolve to existing WebPs in `public/images/projects/`.
 - **`public/data/personal.json`**: `PersonalDetails` object (`name`, `title`, `tagline`, `availability`, `currentFocus`, `stats`, `links`, `bio`).
 - **`src/data/skills.ts` & `src/data/techGraph.ts`**: Define `skillCategories` (6 domains) and `techGraph` nodes/links. `galaxyUtils.ts` enriches graph nodes dynamically by matching technology names against `projects.json` and `skills.ts`.
-- **Duplication Note:** `HeroSection.tsx` and `Navbar.tsx` hardcode name, title, tagline, and `/resume.pdf` instead of reading exclusively from `personal.json`. `TimelineSection.tsx` hardcodes its entries inline.
+- **Inline Data Note:** `HeroSection.tsx` and `Navbar.tsx` read name, badge, title, tagline, links, and `/resume.pdf` from `personal.json` (`P1-03`). `TimelineSection.tsx` still defines its timeline entries inline.
 
 ## 10. UI/UX Design System
 
@@ -115,7 +118,7 @@ Defined in `src/app/globals.css`:
 ## 13. Accessibility Considerations
 
 - Dec 11, 2026 Lighthouse audit (3 mobile + 3 desktop runs after `P1-06`) records **100** Accessibility (`color-contrast: 1`, `0` failing audits) after updating the `View Projects` CTA in `src/sections/HeroSection.tsx` from `bg-[#3b82f6]` (`3.68:1`) to `bg-[#2563eb]` (`5.17:1` resting) and `hover:bg-[#1d4ed8]` (`6.70:1` hover).
-- `prefers-reduced-motion` is respected in `TechGalaxy` (`useGalaxyPerformance.ts`) and `TimelineSection.tsx` (`useReducedMotion()`).
+- `prefers-reduced-motion` is respected in `TechGalaxy` (`useGalaxyPerformance.ts`), `useRevealOnScroll.ts`, `HeroSection.tsx` (`CountUp`), and `src/app/globals.css` (disabling animations including `.animate-pulse`).
 - `ProjectModal.tsx` portals to `document.body`, provides `role="dialog"`, `aria-modal="true"`, `aria-labelledby`, `aria-describedby`, `Tab`/`Shift+Tab` focus trapping, `Escape`/button/backdrop close, focus restoration to the triggering control, scrollbar-width compensation, and `<main>` `inert` + `aria-hidden` restriction while open.
 - **P2-01 & P2-02 accessibility improvements:** Search inputs in `ProjectsSection.tsx` (`"Search projects"`) and `TechGalaxy.tsx` (`"Search technologies"`) have explicit `aria-label` attributes; `ProjectCard.tsx` uses a semantic stretched `View details for <title>` `<button>` (`after:absolute after:inset-0`) with `relative z-10` sibling `GitHub`/`Live Demo` links (zero nested interactive elements, no `<article onClick>`, `focus-visible` ring); `ProjectsSection.tsx` category filter buttons use `type="button"`, `aria-pressed`, and `min-h-11 min-w-11` (`44×44` CSS px) on mobile (`md:min-h-0` on desktop). Validated via `npm ls`, `eslint`, `tsc --noEmit`, `npm run build`, and live Chromium QA across `320×568`–`1440×900`.
 
@@ -145,4 +148,4 @@ Defined in `src/app/globals.css`:
 
 ## 18. Future Improvement Opportunities
 
-See [TASKS.md](../TASKS.md) and [docs/UI_UX_RECOMMENDATIONS.md](UI_UX_RECOMMENDATIONS.md) for the prioritized backlog (lint fixes, Timeline reconciliation, accessibility polish, Lighthouse 90+ push, and optional post-launch features).
+See [TASKS.md](../TASKS.md) and [docs/UI_UX_RECOMMENDATIONS.md](UI_UX_RECOMMENDATIONS.md) for the prioritized backlog and optional post-launch features (`P4-01`–`P4-04`).
