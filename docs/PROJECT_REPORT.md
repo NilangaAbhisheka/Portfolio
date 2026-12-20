@@ -43,7 +43,7 @@ Verified from `package.json` and `package-lock.json`:
 
 ## 5. Architecture
 
-- **Entry & Layout:** `src/app/layout.tsx` configures `Inter` (`--font-sans`), `Geist_Mono` (`--font-geist-mono`), dark mode class, `Viewport`, and full SEO/OpenGraph/Twitter metadata (`metadataBase: https://nilanga.dev`).
+- **Entry & Layout:** `src/app/layout.tsx` configures `Inter` (`--font-sans`), `Geist_Mono` (`--font-geist-mono`), dark mode class, `Viewport`, and full SEO/OpenGraph/Twitter metadata (`metadataBase: https://nilangaabhisheka.vercel.app`).
 - **Page Composition (`src/app/page.tsx`):** Server component composing `<Navbar />`, `<HeroSection />`, and a `.mc-grid-bg-soft` wrapper containing `<SnapshotSection />`, `<LazyProjectsSection />`, `<ArchitectureSection />`, and `<ContactSection />`.
 - **Lazy Loading Strategy:** Both `SnapshotSection` (400px `rootMargin`) and `LazyProjectsSection` (320px `rootMargin`) use `IntersectionObserver` + `next/dynamic` so `react-force-graph-2d` and `ProjectsSection` are deferred until the user approaches them.
 - **Data Flow:** JSON files in `public/data/` are imported via TypeScript modules (`src/data/projects.ts`, `src/data/personal.ts`) and merged with `src/data/skills.ts` and `src/data/techGraph.ts` inside `src/lib/galaxyUtils.ts` (`enrichNode`, `buildGalaxyGraph`).
@@ -110,7 +110,7 @@ Defined in `src/app/globals.css`:
 
 - `src/app/layout.tsx`: `metadataBase: new URL('https://nilangaabhisheka.vercel.app')`, canonical URL (`https://nilangaabhisheka.vercel.app`), 10 keywords, OpenGraph (`url`, `1200×630` `/og-image.png`), Twitter `summary_large_image`, and `robots: { index: true, follow: true }`.
 - `src/app/robots.ts`: Allows `/`, disallows `/admin/`, points to `https://nilangaabhisheka.vercel.app/sitemap.xml`.
-- `src/app/sitemap.ts`: Single root URL entry (`https://nilangaabhisheka.vercel.app`, `priority: 1`). *(Note: until redeployed, the live `https://nilangaabhisheka.vercel.app` deployment still serves the prior `nilanga.dev` canonical/sitemap metadata.)*
+- `src/app/sitemap.ts`: Single root URL entry (`https://nilangaabhisheka.vercel.app`, `priority: 1`). Verified live on `https://nilangaabhisheka.vercel.app` (Dec 20, 2026; Vercel Production deployment for commit `2b3e800`, `state: success`, `https://portfolio-4hj88assk-nilanga-abhisheka-s-projects.vercel.app`).
 
 ## 13. Accessibility Considerations
 
