@@ -9,6 +9,7 @@ A **Mission Control Dashboard** developer portfolio built with Next.js 16 (App R
 - **Projects Showcase & Modal** (`src/sections/LazyProjectsSection.tsx`, `src/sections/ProjectsSection.tsx`): Lazy-loaded, searchable, filterable grid of 10 projects across 8 categories (`Full Stack`, `AI/ML`, `Backend`, `Frontend`, `Mobile`, `Enterprise`, `SaaS`, `Academic`), pagination, and a detail modal (`ProjectModal.tsx`) with overview, ASCII architecture, key features, challenges, and lessons learned.
 - **Architecture Showcase** (`src/sections/ArchitectureSection.tsx`): Expandable cards pairing ASCII system diagrams with design rationale and tech stacks.
 - **Career Timeline** (`src/sections/TimelineSection.tsx`): Vertical 2022–2026 milestone timeline (`#timeline`) with `prefers-reduced-motion` support.
+- **GitHub Summary** (`src/sections/GitHubSummarySection.tsx`, `src/lib/github.ts`): Server-rendered open-source snapshot using GitHub's unauthenticated public REST API (60 req/hr policy limit per IP; 1h Next.js ISR revalidation), displaying account-level public repo count (incl. forks), primary language distribution across up to the first 100 returned non-fork owned repos (or forks if none exist), and 4 recently pushed repositories. Because fetch errors (`403`/`429`/`5xx`, timeouts, invalid JSON) are caught to render fallback UI, a failed regeneration caches that fallback until the next 1h revalidation.
 - **Contact & Footer** (`src/sections/ContactSection.tsx`): Direct links to GitHub, LinkedIn, Email, and `/resume.pdf`.
 - **Command Palette** (`src/components/shared/CommandPalette.tsx`, `src/lib/commandPalette.ts`): Zero-dependency `Ctrl+K` / `Cmd+K` keyboard dialog (plus desktop/mobile header triggers) for searching and jumping to sections, opening any project's detail modal (handling lazy mounting), and accessing résumé/GitHub/LinkedIn links from `personal.json`.
 - **SEO & Crawling** (`src/app/layout.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts`): OpenGraph/Twitter metadata, `og-image.png`, `robots.txt` (disallowing `/admin/`), and `sitemap.xml`.
@@ -45,8 +46,8 @@ Portfolio/                        # Git & Next.js application root (origin/main)
 │   │   └── tech/                 # TechGalaxy, TechGalaxyCanvas, TechGalaxyPanel
 │   ├── data/                     # personal.ts, projects.ts, skills.ts, techGraph.ts
 │   ├── hooks/                    # useGalaxyPerformance.ts, useRevealOnScroll.ts
-│   ├── lib/                      # galaxyUtils.ts, skillCategoryMap.ts, utils.ts
-│   ├── sections/                 # HeroSection, SnapshotSection, LazyProjectsSection, ProjectsSection, ArchitectureSection, TimelineSection, ContactSection
+│   ├── lib/                      # commandPalette.ts, galaxyUtils.ts, github.ts, skillCategoryMap.ts, utils.ts
+│   ├── sections/                 # HeroSection, SnapshotSection, LazyProjectsSection, ProjectsSection, ArchitectureSection, TimelineSection, GitHubSummarySection, ContactSection
 │   └── types/                    # index.ts
 ├── tests/                        # unit/, components/, e2e/smoke.mjs, setup.ts
 ├── vitest.config.mts             # Vitest configuration

@@ -5,6 +5,7 @@ import SnapshotSection from '@/sections/SnapshotSection';
 import LazyProjectsSection from '@/sections/LazyProjectsSection';
 import ArchitectureSection from '@/sections/ArchitectureSection';
 import TimelineSection from '@/sections/TimelineSection';
+import GitHubSummarySection from '@/sections/GitHubSummarySection';
 import ContactSection from '@/sections/ContactSection';
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
           <LazyProjectsSection />
           <ArchitectureSection />
           <TimelineSection />
+          <GitHubSummarySection />
           <ContactSection />
         </div>
       </main>
