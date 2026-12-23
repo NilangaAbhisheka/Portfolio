@@ -1,7 +1,7 @@
 # Portfolio — Reconciled Task List & Roadmap
 
 **Repository:** `https://github.com/NilangaAbhisheka/Portfolio` (`origin/main`)  
-**Last Reconciled:** December 20, 2026
+**Last Reconciled:** December 23, 2026
 **Source Documents Reconciled:** `TASKS.md`, `docs/archive/portfolio-implementation-roadmap.md`, and `portfolio - ref/portfolio-websitea/task_list.md` *(marked historical for the `portfolio-websitea` prototype)*.
 
 ### Priority Scale

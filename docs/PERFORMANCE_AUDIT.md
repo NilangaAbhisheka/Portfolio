@@ -1,7 +1,9 @@
 # Production Performance & Lighthouse Audit (`docs/PERFORMANCE_AUDIT.md`)
 
+> **Historical Measurements Notice:** All Lighthouse scores below were captured on **December 11–12, 2026** **prior to** `P4-01` (Command Palette), `P4-03` (GitHub Summary), and `P4-04` (Light/Dark Theme Toggle). They do not represent measurements of the current deployed release; a fresh Lighthouse audit is a recommended follow-up task.
+
 **Audit Date:** December 12, 2026
-**Latest Verified Target (`P3-01`):** `fcf49e3` + uncommitted `P3-01` image optimization & `analyze` script (`npm run build`, Next.js `16.2.9` Turbopack, `npx next start -p 3000`)
+**Latest Audited Target (`P3-01`):** `fcf49e3` + uncommitted `P3-01` image optimization & `analyze` script (`npm run build`, Next.js `16.2.9` Turbopack, `npx next start -p 3000`)
 **Prior Baseline Targets:** `88f9f58` + `P2-03` (`fcf49e3`), `154976d` + `P1-02` (`P1-05`) (historical baselines retained below)
 **Lighthouse Version:** `12.8.2`
 **Browser:** Chrome `136.0.0.0` (headless)

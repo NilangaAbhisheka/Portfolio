@@ -17,11 +17,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 ## 2. Essential Files & Directories
 
 - **App & SEO:** `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css`, `src/app/robots.ts`, `src/app/sitemap.ts`
-- **Sections:** `src/sections/` (`HeroSection.tsx`, `SnapshotSection.tsx`, `LazyProjectsSection.tsx`, `ProjectsSection.tsx`, `ArchitectureSection.tsx`, `TimelineSection.tsx`, `ContactSection.tsx`)
-- **Shared Components:** `src/components/shared/` (`Navbar.tsx`, `ProjectCard.tsx`, `ProjectModal.tsx`, `SkillCard.tsx`, `SkillCardGrid.tsx`)
+- **Sections:** `src/sections/` (`HeroSection.tsx`, `SnapshotSection.tsx`, `LazyProjectsSection.tsx`, `ProjectsSection.tsx`, `ArchitectureSection.tsx`, `TimelineSection.tsx`, `GitHubSummarySection.tsx`, `ContactSection.tsx`)
+- **Shared Components:** `src/components/shared/` (`Navbar.tsx`, `CommandPalette.tsx`, `ThemeToggle.tsx`, `ProjectCard.tsx`, `ProjectModal.tsx`, `SkillCard.tsx`, `SkillCardGrid.tsx`)
 - **Tech Galaxy:** `src/components/tech/` (`TechGalaxy.tsx`, `TechGalaxyCanvas.tsx`, `TechGalaxyPanel.tsx`)
 - **Data & Types:** `public/data/projects.json`, `public/data/personal.json`, `src/data/{projects,personal,skills,techGraph}.ts`, `src/types/index.ts`
-- **Hooks & Utils:** `src/hooks/{useGalaxyPerformance,useRevealOnScroll}.ts`, `src/lib/{galaxyUtils,skillCategoryMap,utils}.ts`
+- **Hooks & Utils:** `src/hooks/{useGalaxyPerformance,useRevealOnScroll}.ts`, `src/lib/{commandPalette,galaxyUtils,github,skillCategoryMap,theme,utils}.ts`
 - **Tests & CI:** `tests/` (`setup.ts`, `unit/`, `components/`, `e2e/smoke.mjs`), `vitest.config.mts`, `.github/workflows/ci.yml`
 - **Static Assets:** `public/images/projects/*.webp` (10 images), `public/og-image.png`, `public/resume.pdf`
 - **Documentation:** `README.md`, `TASKS.md`, `docs/{PROJECT_REPORT,INFORMATION,UI_UX_RECOMMENDATIONS,MOBILE_QA,PERFORMANCE_AUDIT,ADMIN_VERCEL}.md`, `docs/archive/`

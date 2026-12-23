@@ -99,7 +99,7 @@ npm run analyze
 
 ### Testing & CI
 
-- **Unit & Component Tests (`npm test`):** Runs Vitest (`vitest.config.mts`) in `jsdom` covering JSON/asset integrity (`tests/unit/dataIntegrity.test.ts`), pure utilities (`tests/unit/galaxyUtils.test.ts`), and interactive components (`tests/components/{ProjectsSection,ArchitectureSection,Navbar}.test.tsx`).
+- **Unit & Component Tests (`npm test`):** Runs Vitest (`vitest.config.mts`) in `jsdom` (46 tests across 11 files) covering JSON/asset integrity and WCAG AA badge contrast (`tests/unit/dataIntegrity.test.ts`), pure utilities (`tests/unit/{commandPalette,galaxyUtils,github,theme}.test.ts`), and interactive components (`tests/components/{ArchitectureSection,CommandPalette,GitHubSummarySection,Navbar,ProjectsSection,ThemeToggle}.test.tsx`).
 - **Browser Smoke Test (`npm run test:e2e`):** Runs `tests/e2e/smoke.mjs` via local Chrome/Chromium CDP against a running `next start -p 3000` server (set `CHROME_PATH` if Chrome is not in a standard location).
 - **CI (`.github/workflows/ci.yml`):** Runs `npm ci`, `npm run lint`, `npx tsc --noEmit`, `npm test`, and `npm run build` on pushes and pull requests to `main`.
 
@@ -111,7 +111,8 @@ No environment variables are currently required to run or deploy the public site
 
 Designed for deployment on **Vercel**:
 - Content is stored in `public/data/projects.json` and `public/data/personal.json` and imported at build time via `src/data/projects.ts` and `src/data/personal.ts`.
-- Updating content currently requires editing the JSON files and pushing to `main` on GitHub.
+- `GitHubSummarySection` fetches GitHub's unauthenticated public REST API server-side with 1-hour ISR revalidation (`revalidate: 3600`).
+- Updating portfolio project/personal content currently requires editing the JSON files and pushing to `main` on GitHub.
 
 ## Documentation
 

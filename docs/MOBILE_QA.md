@@ -1,8 +1,10 @@
 # Mobile QA & Lighthouse Report
 
-**Production build:** `npm run build` + `npx next start -p 3000` (`fcf49e3` with uncommitted `P3-01` changes applied)
+> **Historical Measurements Notice:** All Lighthouse scores below were captured on **December 11–12, 2026** against `fcf49e3` + `P3-01` (and earlier commits), **prior to** `P4-01` (Command Palette), `P4-03` (GitHub Summary), and `P4-04` (Light/Dark Theme Toggle). They are retained as historical baselines, not measurements of the current deployed release. Re-running Lighthouse after P4 is a recommended follow-up task.
+
+**Production build audited:** `npm run build` + `npx next start -p 3000` (`fcf49e3` with uncommitted `P3-01` changes applied)
 **Audit configuration:** Lighthouse `12.8.2`, Chrome `136.0.0.0`, default mobile (`412×823`, `4x` CPU slowdown, `150 ms` RTT, `1,638.4 kbps`)
-**Last updated:** December 12, 2026
+**Last updated:** December 23, 2026
 
 > Full metrics, desktop runs, image analysis, and diagnostics are in [PERFORMANCE_AUDIT.md](PERFORMANCE_AUDIT.md).
 
