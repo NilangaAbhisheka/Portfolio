@@ -117,7 +117,7 @@ export function GitHubSummaryView({ summary }: { summary: GitHubSummaryResult })
                 )}
               </div>
 
-              <p className="border-t border-[#262626] pt-3 text-[10px] font-mono text-[#71717a]">
+              <p className="border-t border-[#262626] pt-3 text-[10px] font-mono text-[#a1a1aa]">
                 {summary.languageScope === 'includes_forks'
                   ? 'Counted by primary repository language across public forked repos (no non-fork repos found).'
                   : 'Counted by primary repository language across non-fork public repos.'}

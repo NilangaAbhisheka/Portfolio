@@ -289,7 +289,7 @@ async function main() {
     // Open a project modal via CommandPalette search + Enter
     await client.send('Runtime.evaluate', {
       returnByValue: true,
-      expression: `document.querySelector('header button[aria-label="Open command palette"]')?.click()`,
+      expression: `document.querySelector('header button[aria-label*="Open command palette"]')?.click()`,
     });
     await waitForCondition(
       client,
@@ -351,7 +351,7 @@ async function main() {
     await client.send('Runtime.evaluate', {
       returnByValue: true,
       expression: `(() => {
-        const buttons = Array.from(document.querySelectorAll('header button[aria-label="Open command palette"]'));
+        const buttons = Array.from(document.querySelectorAll('header button[aria-label*="Open command palette"]'));
         const visible = buttons.find((b) => b.offsetParent !== null);
         visible?.click();
         return Boolean(visible);

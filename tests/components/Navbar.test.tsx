@@ -23,6 +23,10 @@ describe('Navbar', () => {
     );
 
     expect(screen.getByRole('link', { name: 'Resume' })).toHaveAttribute('href', '/resume.pdf');
+    expect(screen.getByRole('link', { name: /nilanga\.dev/i })).toHaveAttribute('href', '#hero');
+    expect(
+      screen.getByRole('button', { name: /Ctrl K — Open command palette/i }),
+    ).toBeInTheDocument();
     for (const label of ['Projects', 'Architecture', 'Tech Stack', 'Timeline', 'Contact']) {
       expect(screen.getByRole('link', { name: label })).toBeInTheDocument();
     }

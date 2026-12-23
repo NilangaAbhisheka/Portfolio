@@ -169,7 +169,7 @@ export default function Navbar() {
                 e.preventDefault();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              aria-label={`${personal.name} — back to top`}
+              aria-label={`nilanga.dev — ${personal.name}, back to top`}
               className="flex items-center gap-2 group shrink-0 whitespace-nowrap"
             >
               <div className="w-8 h-8 rounded border border-[#3b82f6]/40 bg-[#3b82f6]/10 flex items-center justify-center group-hover:border-[#3b82f6] group-hover:bg-[#3b82f6]/20 transition-all duration-200 shrink-0">
@@ -203,7 +203,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={openCommandPalette}
-                aria-label="Open command palette"
+                aria-label="Ctrl K — Open command palette"
                 className="ml-2 inline-flex items-center gap-2 rounded-md border border-[#262626] bg-[#111111]/80 px-2.5 py-1.5 text-xs text-[#a1a1aa] hover:border-[#3b82f6]/50 hover:text-white transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] whitespace-nowrap shrink-0"
               >
                 <Search aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
