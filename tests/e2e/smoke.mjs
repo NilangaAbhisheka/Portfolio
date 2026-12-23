@@ -383,6 +383,45 @@ async function main() {
     });
     assert(contactOk.result.value, 'Contact email or resume link missing');
 
+    // Toggle light theme, verify persistence across reload, and check overflow in light mode
+    await client.send('Emulation.setDeviceMetricsOverride', {
+      width: 1440,
+      height: 900,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    await sleep(150);
+    const switchedLight = await client.send('Runtime.evaluate', {
+      returnByValue: true,
+      expression: `(() => {
+        const btns = Array.from(document.querySelectorAll('header button[aria-label="Switch to light theme"]'));
+        const visible = btns.find((b) => b.offsetParent !== null);
+        visible?.click();
+        return document.documentElement.classList.contains('light') && localStorage.getItem('portfolio-theme') === 'light';
+      })()`,
+    });
+    assert(switchedLight.result.value, 'Theme toggle did not switch to light theme and persist');
+
+    await client.send('Page.reload');
+    const persistedLight = await waitForCondition(
+      client,
+      `document.documentElement.classList.contains('light') && Boolean(document.querySelector('header button[aria-label="Switch to dark theme"]'))`,
+    );
+    assert(persistedLight, 'Light theme did not persist across reload');
+
+    // Give React hydration a moment after reload, then restore dark theme
+    await sleep(300);
+    const restoredDark = await client.send('Runtime.evaluate', {
+      returnByValue: true,
+      expression: `(() => {
+        const btns = Array.from(document.querySelectorAll('header button[aria-label="Switch to dark theme"]'));
+        const visible = btns.find((b) => b.offsetParent !== null);
+        visible?.click();
+        return document.documentElement.classList.contains('dark') && localStorage.getItem('portfolio-theme') === 'dark';
+      })()`,
+    });
+    assert(restoredDark.result.value, 'Theme toggle did not restore dark theme');
+
     const consoleErrors = client.events.filter(
       (e) =>
         e.method === 'Runtime.exceptionThrown' ||

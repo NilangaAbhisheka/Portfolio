@@ -90,7 +90,8 @@ Verified from `package.json` and `package-lock.json`:
 | Hidden `/admin` Panel | **Planned, not implemented** | `docs/ADMIN_VERCEL.md`, `TASKS.md` |
 | Command Palette (`Ctrl+K` / `Cmd+K`) | **Implemented & verified** | `src/components/shared/CommandPalette.tsx`, `src/lib/commandPalette.ts` |
 | GitHub Language & Activity Summary (1h ISR) | **Implemented & verified** | `src/sections/GitHubSummarySection.tsx`, `src/lib/github.ts` (unauthenticated REST API: 60 req/hr policy limit, `per_page=100` cap, account-level `public_repos` incl. forks vs. non-fork primary language aggregation, caught failures cached as fallback for up to 1h under stale-while-revalidate) |
-| Hidden `/admin` Panel, Light/Dark Toggle, Blog | **Planned, not implemented** | `TASKS.md` Phase 4 |
+| Light/Dark Theme Toggle | **Implemented & verified** | `src/components/shared/ThemeToggle.tsx`, `src/lib/theme.ts`, `src/app/layout.tsx`, `src/app/globals.css` (dark default, `localStorage` persistence, pre-paint init script, `#galaxy-canvas` stays dark) |
+| Hidden `/admin` Panel, Blog | **Planned, not implemented** | `TASKS.md` Phase 4 |
 
 ## 9. Data Architecture
 

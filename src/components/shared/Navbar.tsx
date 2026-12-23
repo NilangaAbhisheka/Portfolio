@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { Menu, X, Terminal, Search } from 'lucide-react';
 import { personal } from '@/data/personal';
 import { PORTFOLIO_EVENTS } from '@/lib/commandPalette';
+import ThemeToggle from '@/components/shared/ThemeToggle';
 
 const navItems = [
   { label: 'Projects', href: '#projects' },
@@ -169,18 +170,18 @@ export default function Navbar() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               aria-label={`${personal.name} — back to top`}
-              className="flex items-center gap-2 group"
+              className="flex items-center gap-2 group shrink-0 whitespace-nowrap"
             >
-              <div className="w-8 h-8 rounded border border-[#3b82f6]/40 bg-[#3b82f6]/10 flex items-center justify-center group-hover:border-[#3b82f6] group-hover:bg-[#3b82f6]/20 transition-all duration-200">
+              <div className="w-8 h-8 rounded border border-[#3b82f6]/40 bg-[#3b82f6]/10 flex items-center justify-center group-hover:border-[#3b82f6] group-hover:bg-[#3b82f6]/20 transition-all duration-200 shrink-0">
                 <Terminal className="w-4 h-4 text-[#3b82f6]" />
               </div>
-              <span className="font-mono text-sm text-white/80 group-hover:text-white transition-colors hidden sm:block">
+              <span className="font-mono text-sm text-white/80 group-hover:text-white transition-colors hidden sm:block whitespace-nowrap">
                 nilanga.dev
               </span>
             </a>
 
             {/* Desktop nav */}
-            <nav className="hidden md:flex items-center gap-1">
+            <nav className="hidden md:flex items-center gap-1 shrink-0">
               {navItems.map((item) => {
                 const isActive = activeSection === item.href;
                 return (
@@ -189,7 +190,7 @@ export default function Navbar() {
                     href={item.href}
                     aria-current={isActive ? 'location' : undefined}
                     onClick={(e) => handleNavClick(e, item.href)}
-                    className={`px-3 py-1.5 text-sm rounded-md transition-all duration-150 font-medium ${
+                    className={`px-3 py-1.5 text-sm rounded-md transition-all duration-150 font-medium whitespace-nowrap shrink-0 ${
                       isActive
                         ? 'text-white bg-white/10'
                         : 'text-[#a1a1aa] hover:text-white hover:bg-white/5'
@@ -203,16 +204,17 @@ export default function Navbar() {
                 type="button"
                 onClick={openCommandPalette}
                 aria-label="Open command palette"
-                className="ml-2 inline-flex items-center gap-2 rounded-md border border-[#262626] bg-[#111111]/80 px-2.5 py-1.5 text-xs text-[#a1a1aa] hover:border-[#3b82f6]/50 hover:text-white transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]"
+                className="ml-2 inline-flex items-center gap-2 rounded-md border border-[#262626] bg-[#111111]/80 px-2.5 py-1.5 text-xs text-[#a1a1aa] hover:border-[#3b82f6]/50 hover:text-white transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] whitespace-nowrap shrink-0"
               >
-                <Search aria-hidden="true" className="w-3.5 h-3.5" />
-                <span className="font-mono text-[10px]">Ctrl K</span>
+                <Search aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
+                <span className="font-mono text-[10px] whitespace-nowrap">Ctrl K</span>
               </button>
+              <ThemeToggle className="ml-1 h-8 w-8 shrink-0" />
               <a
                 href={personal.links.resume}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ml-1 px-3 py-1.5 text-sm font-medium text-[#3b82f6] border border-[#3b82f6]/40 rounded-md hover:bg-[#3b82f6]/10 hover:border-[#3b82f6] transition-all duration-150"
+                className="ml-1 px-3 py-1.5 text-sm font-medium text-[#3b82f6] border border-[#3b82f6]/40 rounded-md hover:bg-[#3b82f6]/10 hover:border-[#3b82f6] transition-all duration-150 whitespace-nowrap shrink-0"
               >
                 Resume
               </a>
@@ -220,6 +222,7 @@ export default function Navbar() {
 
             {/* Mobile actions */}
             <div className="flex items-center gap-1 md:hidden">
+              <ThemeToggle className="h-11 w-11 border-transparent bg-transparent rounded-lg hover:bg-white/5 hover:border-transparent" />
               <button
                 type="button"
                 onClick={openCommandPalette}

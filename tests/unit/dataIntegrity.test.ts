@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { categoryColors, projects } from '@/data/projects';
+import { categoryColors, DEFAULT_CATEGORY_COLOR, projects } from '@/data/projects';
 import { personal } from '@/data/personal';
 import { skillCategories } from '@/data/skills';
 import { CORE_STACK, techGraph } from '@/data/techGraph';
@@ -74,5 +74,48 @@ describe('Portfolio data integrity', () => {
     for (const cat of skillCategories) {
       expect(cat.skills.length, `empty skills in category ${cat.name}`).toBeGreaterThan(0);
     }
+  });
+
+  it('ensures every category badge meets WCAG AA contrast (>= 4.5:1) in light mode and retains dark-mode text color', () => {
+    const hexToRgb = (hex: string): [number, number, number] => {
+      const clean = hex.replace('#', '');
+      return [0, 2, 4].map((i) => parseInt(clean.slice(i, i + 2), 16)) as [number, number, number];
+    };
+    const luminance = ([r, g, b]: [number, number, number]) => {
+      const [lr, lg, lb] = [r, g, b].map((c) => {
+        const s = c / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * lr + 0.7152 * lg + 0.0722 * lb;
+    };
+    const contrastRatio = (fg: [number, number, number], bg: [number, number, number]) => {
+      const l1 = luminance(fg);
+      const l2 = luminance(bg);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    };
+    const compositeOverWhite = (fg: [number, number, number], alpha: number): [number, number, number] =>
+      fg.map((c) => Math.round(c * alpha + 255 * (1 - alpha))) as [number, number, number];
+
+    const white: [number, number, number] = [255, 255, 255];
+
+    for (const [category, className] of Object.entries(categoryColors)) {
+      const lightTextMatch = className.match(/(?:^|\s)text-\[#([0-9a-fA-F]{6})\]/);
+      const darkTextMatch = className.match(/\bdark:text-\[#([0-9a-fA-F]{6})\]/);
+      const bgMatch = className.match(/(?:^|\s)bg-\[#([0-9a-fA-F]{6})\]\/(\d+)/);
+
+      expect(lightTextMatch, `${category} missing light text color`).toBeTruthy();
+      expect(darkTextMatch, `${category} missing dark:text color`).toBeTruthy();
+      expect(bgMatch, `${category} missing translucent bg tint`).toBeTruthy();
+
+      const bg = compositeOverWhite(hexToRgb(bgMatch![1]), Number(bgMatch![2]) / 100);
+      const ratio = contrastRatio(hexToRgb(lightTextMatch![1]), bg);
+      expect(ratio, `${category} light-mode contrast ${ratio.toFixed(2)}:1 < 4.5:1`).toBeGreaterThanOrEqual(4.5);
+    }
+
+    const defaultLightText = DEFAULT_CATEGORY_COLOR.match(/(?:^|\s)text-\[#([0-9a-fA-F]{6})\]/);
+    const defaultDarkText = DEFAULT_CATEGORY_COLOR.match(/\bdark:text-\[#([0-9a-fA-F]{6})\]/);
+    expect(defaultLightText).toBeTruthy();
+    expect(defaultDarkText).toBeTruthy();
+    expect(contrastRatio(hexToRgb(defaultLightText![1]), white)).toBeGreaterThanOrEqual(4.5);
   });
 });

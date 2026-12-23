@@ -340,6 +340,181 @@
   background-size: 60px 60px;
 }
 
+/* ==========================================================================
+   Optional Light Theme (html.light)
+   Deliberate cool-slate Mission Control light palette.
+   Dark mode remains the default and is untouched when html.dark is active.
+   The #galaxy-canvas space viewport intentionally stays dark in both themes.
+   ========================================================================== */
+html.light {
+  --mc-bg: #f8fafc;
+  --mc-surface: #ffffff;
+  --mc-surface-alt: #f1f5f9;
+  --mc-border: #e2e8f0;
+  --mc-border-strong: #cbd5e1;
+  --mc-text: #0f172a;
+  --mc-text-secondary: #334155;
+  --mc-muted: #475569;
+  --mc-subtle: #64748b;
+  --mc-blue: #2563eb;
+  --mc-cyan: #0e7490;
+  color-scheme: light;
+}
+
+html.light body,
+html.light .bg-\[\#0a0a0a\],
+html.light .bg-\[\#0a0a0a\]\/80,
+html.light .bg-\[\#0a0a0a\]\/60 {
+  background-color: var(--mc-bg);
+}
+
+html.light .bg-\[\#0a0a0a\]\/80 {
+  background-color: rgba(248, 250, 252, 0.85);
+}
+
+html.light .bg-\[\#0a0a0a\]\/60 {
+  background-color: rgba(241, 245, 249, 0.85);
+}
+
+html.light .bg-\[\#111111\],
+html.light .bg-\[\#111111\]\/95,
+html.light .bg-\[\#111111\]\/80 {
+  background-color: var(--mc-surface);
+}
+
+html.light .bg-\[\#111111\]\/95 {
+  background-color: rgba(255, 255, 255, 0.96);
+}
+
+html.light .bg-\[\#111111\]\/80 {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+html.light .bg-\[\#0d0d0d\],
+html.light .bg-\[\#262626\] {
+  background-color: var(--mc-surface-alt);
+}
+
+html.light .border-\[\#262626\] {
+  border-color: var(--mc-border);
+}
+
+html.light .via-\[\#262626\] {
+  --tw-gradient-via: var(--mc-border-strong);
+}
+
+html.light .from-\[\#111111\],
+html.light .from-\[\#111111\]\/60 {
+  --tw-gradient-from: rgba(255, 255, 255, 0.92);
+}
+
+html.light .text-white,
+html.light .text-white\/80 {
+  color: var(--mc-text);
+}
+
+/* Preserve crisp white text on solid primary accent buttons */
+html.light .bg-\[\#2563eb\].text-white,
+html.light .bg-\[\#2563eb\] .text-white,
+html.light .hover\:bg-\[\#1d4ed8\]:hover.text-white {
+  color: #ffffff;
+}
+
+html.light .text-\[\#e4e4e7\],
+html.light .text-\[\#d4d4d8\] {
+  color: var(--mc-text-secondary);
+}
+
+html.light .text-\[\#a1a1aa\],
+html.light .placeholder-\[\#a1a1aa\]::placeholder,
+html.light .placeholder\:text-\[\#a1a1aa\]\/60::placeholder {
+  color: var(--mc-muted);
+}
+
+html.light .text-\[\#71717a\] {
+  color: var(--mc-subtle);
+}
+
+html.light .text-\[\#3b82f6\],
+html.light .text-\[\#60a5fa\] {
+  color: var(--mc-blue);
+}
+
+html.light .text-\[\#06b6d4\] {
+  color: var(--mc-cyan);
+}
+
+html.light .bg-white\/5 {
+  background-color: rgba(15, 23, 42, 0.04);
+}
+
+html.light .bg-white\/10 {
+  background-color: rgba(15, 23, 42, 0.08);
+}
+
+html.light .hover\:bg-white\/5:hover {
+  background-color: rgba(15, 23, 42, 0.05);
+}
+
+html.light .hover\:bg-white\/10:hover {
+  background-color: rgba(15, 23, 42, 0.09);
+}
+
+html.light .hover\:text-white:hover,
+html.light .group:hover .group-hover\:text-white {
+  color: var(--mc-text);
+}
+
+html.light .hover\:border-\[\#a1a1aa\]\/50:hover {
+  border-color: var(--mc-border-strong);
+}
+
+html.light .mc-grid-bg {
+  background-color: var(--mc-bg);
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+html.light .mc-grid-bg-soft {
+  background-color: var(--mc-bg);
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Keep the interactive starfield/canvas galaxy window dark inside light mode */
+html.light #galaxy-canvas {
+  background-color: #0a0a0a;
+  border-color: #cbd5e1;
+}
+
+html.light #galaxy-canvas .bg-\[\#0a0a0a\] {
+  background-color: #0a0a0a;
+}
+
+html.light #galaxy-canvas .bg-\[\#111111\]\/95 {
+  background-color: rgba(17, 17, 17, 0.95);
+}
+
+html.light #galaxy-canvas .border-\[\#262626\] {
+  border-color: #262626;
+}
+
+html.light #galaxy-canvas .text-white {
+  color: #ffffff;
+}
+
+html.light #galaxy-canvas .text-\[\#a1a1aa\] {
+  color: #a1a1aa;
+}
+
+html.light #galaxy-canvas .text-\[\#3b82f6\] {
+  color: #3b82f6;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
